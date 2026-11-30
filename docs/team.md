@@ -16,12 +16,20 @@ Each row links to the actual work. Anything not done yet is marked **pending**.
 | Konrad | Picked the business idea (an interior car kit with a scent), checked the three competitor pages on 2026-11-15, wrote the research, and built this site | Opened the review request for Safwaan (see Reviews below) | Chose Position A (commuting students) and the three proposed features on [Research](/research#from-finding-to-decision-to-check). Wrote the [group plan](/plan) and proposed the work split |
 | Safwaan | Joined the shared repo (Nov 15). Checked a source against our table, and added a [Chemical Guys scent observation](/research#safwaan-s-added-observation) ([#1](https://github.com/KonradSikorski5/is117-group-business/issues/1)) | Traced one finding to its decision and check, and questioned the scent-strength assumption ([#1](https://github.com/KonradSikorski5/is117-group-business/issues/1)). Reviewed the plan ([#2](https://github.com/KonradSikorski5/is117-group-business/issues/2)) | Agreed to the work split. Asked how the refill is priced, which led to the "separate add-on line" decision ([#2](https://github.com/KonradSikorski5/is117-group-business/issues/2)) |
 
+## Build
+
+| Member | Part (from the [team work plan](/plan#team-work-plan)) | Status |
+|---|---|---|
+| Konrad | [Version A store page](https://konradsikorski5.github.io/is117-group-business/store/a.html), "What's inside" (S1), and the price summary and total (S2) ([issue #3](https://github.com/KonradSikorski5/is117-group-business/issues/3)) | **Done and live.** Safwaan reviewed and approved it in [PR #4](https://github.com/KonradSikorski5/is117-group-business/pull/4), and it was merged Nov 29. Checks: 4 automated price tests pass; in the browser the total shows $18.00, and $23.00 with the refill; no sideways scrolling on a phone |
+| Safwaan | Version B page, the scent picker and refill option (S3), and checkout with order history (S4) | **Pending.** He's building it next, on top of Version A |
+
 ## Reviews
 
 | Issue | What it's for | Status |
 |---|---|---|
 | [#1 Review request: group research](https://github.com/KonradSikorski5/is117-group-business/issues/1) | Safwaan opens one source, traces one finding to its decision and check, and questions one assumption | **Reviewed Nov 15.** Decision: added an Unscented option and strength notes, and recorded his observation. Change made and issue closed Nov 16. Safwaan can comment to reopen if his retry finds a problem |
 | [#2 Plan review](https://github.com/KonradSikorski5/is117-group-business/issues/2) | Safwaan agrees on or changes the [team work plan](/plan#team-work-plan), checks one story, and questions one thing | **Reviewed Nov 15.** He agreed to the split. Decision on his refill question: a separate add-on line, priced by the server. Change made and issue closed Nov 16. Safwaan can comment to reopen if his retry finds a problem |
+| [PR #4 Version A review](https://github.com/KonradSikorski5/is117-group-business/pull/4) | Safwaan reviews Konrad's Version A, "What's inside," and price summary | **Approved Nov 29.** He said it matches our agreed split. Merged, and issue #3 closed |
 
 When feedback comes in, we record the decision, the linked change, how we checked it, and the reviewer's retry before closing the issue.
 
