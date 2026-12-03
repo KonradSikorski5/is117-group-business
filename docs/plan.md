@@ -41,6 +41,16 @@ Both use the **same** kit, price, hero copy, scents, and checkout. Only the orde
 | S3 | As a buyer, I want to pick my scent so the kit fits me. | F3: a required scent picker (3 scents plus **Unscented**, each with a short strength note like "Crisp Citrus — Light") and an optional refill add-on ([#1](https://github.com/KonradSikorski5/is117-group-business/issues/1)) | With no scent picked, checkout shows an error. After picking one, it appears in the summary |
 | S4 | As a buyer, I want proof the demo order went through. | F4: a demo checkout (fake email) that saves the order and shows an order number | A bad email saves nothing and shows an error. A valid order shows an order number and appears in "Demo order history" |
 
+**Deferred (not building):** real payments, accounts, store locator, and subscriptions.
+
+## Data, states, and limits
+
+- **Inputs:** scent (1 of 3), refill yes/no, and a fake email like `demo@example.test`. The email is checked but not saved.
+- **Data:** kit price and refill price are **demo prices** that we'll set when we build. They aren't real costs.
+- **Refill (decided in [#2](https://github.com/KonradSikorski5/is117-group-business/issues/2)):** the refill is a **separate add-on line** in the summary ("Scent refill +$X"). The order record stores it as its own field (refill: yes or no). The server works out kit + refill + shipping from its own prices, so the page summary and the saved total always match. Orders are saved in browser storage on the public site. A local SQLite server is optional.
+- **States:** scent missing → error · ready · saving · confirmation with order number · save failed → error, with no fake success message.
+- **Limits:** Exit Fresh is fictional. There's no real product, stock, or shipping.
+
 ## Partner flow retest (from instructor feedback, Dec 1)
 
 Professor Williams asked each partner to review the other's flow, and to record the browser demo separately from the server test.
@@ -54,16 +64,6 @@ Professor Williams asked each partner to review the other's flow, and to record 
 | Server test (optional) | Run locally | SQLite database | Whoever builds it | Pending, recorded separately from the browser demo |
 
 We'll fill in each result with a link once the checkout is built. The group final is due Dec 7.
-
-**Deferred (not building):** real payments, accounts, store locator, and subscriptions.
-
-## Data, states, and limits
-
-- **Inputs:** scent (1 of 3), refill yes/no, and a fake email like `demo@example.test`. The email is checked but not saved.
-- **Data:** kit price and refill price are **demo prices** that we'll set when we build. They aren't real costs.
-- **Refill (decided in [#2](https://github.com/KonradSikorski5/is117-group-business/issues/2)):** the refill is a **separate add-on line** in the summary ("Scent refill +$X"). The order record stores it as its own field (refill: yes or no). The server works out kit + refill + shipping from its own prices, so the page summary and the saved total always match. Orders are saved in browser storage on the public site. A local SQLite server is optional.
-- **States:** scent missing → error · ready · saving · confirmation with order number · save failed → error, with no fake success message.
-- **Limits:** Exit Fresh is fictional. There's no real product, stock, or shipping.
 
 ## Team work plan
 
