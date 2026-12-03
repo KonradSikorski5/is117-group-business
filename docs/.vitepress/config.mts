@@ -11,6 +11,8 @@ export default defineConfig({
       { text: 'Research', link: '/research' },
       { text: 'Sources', link: '/sources' },
       { text: 'Plan', link: '/plan' },
+      { text: 'Build A/B', link: '/build' },
+      { text: 'Improve', link: '/improve' },
       { text: 'Team & reviews', link: '/team' }
     ],
     sidebar: [
@@ -23,6 +25,7 @@ export default defineConfig({
         ]
       },
       { text: 'Plan', items: [{ text: 'Group plan', link: '/plan' }] },
+      { text: 'Build', items: [{ text: 'Build A/B', link: '/build' }, { text: 'Improve', link: '/improve' }] },
       { text: 'Team', items: [{ text: 'Team, contributions & reviews', link: '/team' }] }
     ],
     outline: { level: [2, 3], label: 'On this page' },

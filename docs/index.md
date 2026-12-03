@@ -22,6 +22,8 @@ The kit is meant to sell online first. Gas stations, auto parts stores, and camp
 | Open the original competitor pages | [Sources & check dates](/sources) |
 | Try the store (Version A, demo only) | [Exit Fresh store](https://konradsikorski5.github.io/is117-group-business/store/a.html) |
 | See what we plan to build and who does what | [Group plan](/plan) |
+| See both store versions, who built what, and our checks | [Build A/B](/build) |
+| See the outside tester, our fix, and their retry | [Improve](/improve) |
 | See who did what, and the review issues | [Team, contributions & reviews](/team) |
 
 ## How to read this
