@@ -63,7 +63,7 @@ Professor Williams asked each partner to review the other's flow, and to record 
 | Browser demo, Version B | Live site on GitHub Pages | Browser storage (`localStorage`) | Konrad | Pending: needs Version B and the checkout |
 | Server test (optional) | Run locally | SQLite database | Whoever builds it | Pending, recorded separately from the browser demo |
 
-We'll fill in each result with a link once the checkout is built. The group final is due Dec 7.
+We'll fill in each result with a link once the checkout is built. Safwaan's build and retest are tracked in [issue #5](https://github.com/KonradSikorski5/is117-group-business/issues/5). The group final is due Dec 7.
 
 ## Team work plan
 

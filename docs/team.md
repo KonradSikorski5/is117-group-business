@@ -21,7 +21,7 @@ Each row links to the actual work. Anything not done yet is marked **pending**.
 | Member | Part (from the [team work plan](/plan#team-work-plan)) | Status |
 |---|---|---|
 | Konrad | [Version A store page](https://konradsikorski5.github.io/is117-group-business/store/a.html), "What's inside" (S1), and the price summary and total (S2) ([issue #3](https://github.com/KonradSikorski5/is117-group-business/issues/3)) | **Done and live.** Safwaan reviewed and approved it in [PR #4](https://github.com/KonradSikorski5/is117-group-business/pull/4), and it was merged Nov 29. Checks: 4 automated price tests pass; in the browser the total shows $18.00, and $23.00 with the refill; no sideways scrolling on a phone |
-| Safwaan | Version B page, the scent picker and refill option (S3), and checkout with order history (S4) | **Pending.** He's building it next, on top of Version A |
+| Safwaan | Version B page, the scent picker and refill option (S3), and checkout with order history (S4) | **Pending.** He's building it next, on top of Version A ([issue #5](https://github.com/KonradSikorski5/is117-group-business/issues/5)) |
 
 ## Reviews
 
