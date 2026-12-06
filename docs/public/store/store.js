@@ -142,7 +142,7 @@ function initScentAndCheckout() {
 
     if (orders.length === 0) {
       const li = document.createElement("li");
-      li.style.color = "#64748b";
+      li.style.color = "#475569";
       li.textContent = "No demo orders yet.";
       orderList.appendChild(li);
       return;
