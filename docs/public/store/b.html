@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Exit Fresh — Version B: Scent &amp; Refill Customizer</title>
+    <style>
+      :root {
+        --bg: #f6f8f7;
+        --surface: #ffffff;
+        --surface-alt: #ebf1ee;
+        --text: #102019;
+        --muted: #465a51;
+        --accent: #1b5e43;
+        --accent-hover: #134430;
+        --border: #c9d6cf;
+        --error-bg: #fef2f2;
+        --error-text: #991b1b;
+        --success-bg: #ecfdf5;
+        --success-text: #065f46;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+      }
+      a:focus-visible,
+      button:focus-visible,
+      input:focus-visible,
+      select:focus-visible {
+        outline: 3px solid #005fcc;
+        outline-offset: 2px;
+      }
+      header {
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+        padding: 1rem 1.5rem;
+      }
+      .header-inner {
+        max-width: 1040px;
+        margin: 0 auto;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+      }
+      .brand {
+        font-weight: 800;
+        font-size: 1.15rem;
+        color: var(--accent);
+        text-decoration: none;
+        letter-spacing: 0.04em;
+      }
+      .nav-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        align-items: center;
+      }
+      .nav-links a {
+        color: var(--text);
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.92rem;
+      }
+      .version-pill {
+        padding: 0.4rem 0.85rem;
+        border: 1.5px solid var(--accent);
+        border-radius: 5px;
+        color: var(--accent) !important;
+      }
+      .version-pill.active {
+        background: var(--accent);
+        color: #ffffff !important;
+      }
+      main {
+        max-width: 1040px;
+        margin: 0 auto;
+        padding: 2rem 1.5rem 4rem;
+      }
+      .hero-banner {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-left: 5px solid var(--accent);
+        border-radius: 8px;
+        padding: 1.5rem;
+        margin-bottom: 2rem;
+      }
+      .eyebrow {
+        font-family: ui-monospace, monospace;
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin: 0 0 0.35rem;
+      }
+      h1 {
+        margin: 0 0 0.5rem;
+        font-size: 1.85rem;
+      }
+      .layout-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+      @media (min-width: 820px) {
+        .layout-grid {
+          grid-template-columns: 1.15fr 0.85fr;
+        }
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 1.75rem;
+      }
+      .field-group {
+        border: none;
+        padding: 0;
+        margin: 0 0 1.5rem;
+      }
+      .field-label {
+        display: block;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+      }
+      .scent-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 0.65rem;
+      }
+      @media (min-width: 520px) {
+        .scent-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      .scent-option {
+        position: relative;
+      }
+      .scent-option input[type="radio"] {
+        position: absolute;
+        opacity: 0;
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        cursor: pointer;
+      }
+      .scent-box {
+        border: 1.5px solid var(--border);
+        border-radius: 6px;
+        padding: 0.85rem;
+        background: var(--surface);
+        height: 100%;
+      }
+      .scent-option input[type="radio"]:checked + .scent-box {
+        border-color: var(--accent);
+        background: var(--surface-alt);
+        box-shadow: inset 0 0 0 1px var(--accent);
+      }
+      .scent-option input[type="radio"]:focus-visible + .scent-box {
+        outline: 3px solid #005fcc;
+        outline-offset: 2px;
+      }
+      .scent-title {
+        display: block;
+        font-weight: 700;
+        font-size: 0.95rem;
+      }
+      .scent-notes {
+        display: block;
+        font-size: 0.8rem;
+        color: var(--muted);
+        margin-top: 0.25rem;
+      }
+      .refill-toggle {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.75rem;
+        background: var(--surface-alt);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        padding: 1rem;
+        margin-bottom: 1.5rem;
+        cursor: pointer;
+      }
+      .refill-toggle input {
+        margin-top: 0.25rem;
+        width: 18px;
+        height: 18px;
+      }
+      .form-row {
+        display: grid;
+        grid-template-columns: 110px 1fr;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+      }
+      .control-input {
+        width: 100%;
+        padding: 0.65rem 0.75rem;
+        border: 1.5px solid var(--border);
+        border-radius: 6px;
+        font-size: 0.95rem;
+      }
+      .summary-box {
+        background: var(--surface-alt);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        padding: 1.15rem;
+        margin-bottom: 1.25rem;
+      }
+      .summary-line {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.92rem;
+        margin-bottom: 0.45rem;
+      }
+      .summary-total {
+        display: flex;
+        justify-content: space-between;
+        font-weight: 800;
+        font-size: 1.15rem;
+        border-top: 1px solid var(--border);
+        padding-top: 0.6rem;
+        margin-top: 0.6rem;
+      }
+      .btn-primary {
+        width: 100%;
+        padding: 0.85rem;
+        background: var(--accent);
+        color: #ffffff;
+        border: none;
+        border-radius: 6px;
+        font-size: 1rem;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .btn-primary:hover {
+        background: var(--accent-hover);
+      }
+      .btn-secondary {
+        padding: 0.4rem 0.75rem;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 4px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .alert {
+        padding: 0.85rem 1rem;
+        border-radius: 6px;
+        font-size: 0.9rem;
+        margin-top: 1rem;
+      }
+      .alert-error {
+        background: var(--error-bg);
+        color: var(--error-text);
+        border: 1px solid #fecaca;
+      }
+      .alert-success {
+        background: var(--success-bg);
+        color: var(--success-text);
+        border: 1px solid #a7f3d0;
+      }
+      .history-list {
+        list-style: none;
+        padding: 0;
+        margin: 0.75rem 0 0;
+        display: grid;
+        gap: 0.6rem;
+      }
+      .history-item {
+        background: var(--surface-alt);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        padding: 0.75rem 0.9rem;
+        font-size: 0.88rem;
+        display: flex;
+        justify-content: space-between;
+        gap: 0.5rem;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="header-inner">
+        <a class="brand" href="./b.html">EXIT FRESH // CAR CARE &amp; SCENT KIT</a>
+        <nav class="nav-links" aria-label="Store Versions and Repo">
+          <a href="./a.html" class="version-pill">Version A (Kit First)</a>
+          <a href="./b.html" class="version-pill active" aria-current="page">Version B (Scent &amp; Refill)</a>
+          <a href="https://github.com/KonradSikorski5/is117-group-business" target="_blank" rel="noopener">GitHub Repo</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero-banner">
+        <p class="eyebrow">VERSION B // SCENT-FIRST CUSTOMIZER &amp; REFILL FLOW</p>
+        <h1>Dial In Your Cabin Scent &amp; Refill Pack</h1>
+        <p style="margin: 0; color: var(--muted);">
+          Choose from 3 signature scents or Unscented, optionally bundle a 2-pack refill pouch (+$12.00) to avoid single-use plastic waste, and save your demo order below.
+        </p>
+      </section>
+
+      <div class="layout-grid">
+        <section class="card" aria-labelledby="config-heading">
+          <h2 id="config-heading" style="margin-top: 0;">1. Customize Starter Kit ($28.00 Base)</h2>
+
+          <form id="exit-fresh-form" novalidate>
+            <fieldset class="field-group">
+              <legend class="field-label">Select Cabin Scent Profile (3 Scents + Unscented)</legend>
+              <div class="scent-grid">
+                <label class="scent-option">
+                  <input type="radio" name="scent" value="Cedar & Rain" />
+                  <div class="scent-box">
+                    <span class="scent-title">Cedar &amp; Rain</span>
+                    <span class="scent-notes">Clean wood, petrichor, low sweetness</span>
+                  </div>
+                </label>
+                <label class="scent-option">
+                  <input type="radio" name="scent" value="Fresh Linen" />
+                  <div class="scent-box">
+                    <span class="scent-title">Fresh Linen</span>
+                    <span class="scent-notes">Crisp cotton, neutral daylight feel</span>
+                  </div>
+                </label>
+                <label class="scent-option">
+                  <input type="radio" name="scent" value="Citrus Bergamot" />
+                  <div class="scent-box">
+                    <span class="scent-title">Citrus Bergamot</span>
+                    <span class="scent-notes">Bright peel, clean morning commute</span>
+                  </div>
+                </label>
+                <label class="scent-option">
+                  <input type="radio" name="scent" value="Unscented" />
+                  <div class="scent-box">
+                    <span class="scent-title">Unscented</span>
+                    <span class="scent-notes">Zero fragrance, pure odor-neutralizing core</span>
+                  </div>
+                </label>
+              </div>
+            </fieldset>
+
+            <label class="refill-toggle" for="refill-checkbox">
+              <input type="checkbox" id="refill-checkbox" name="refill" />
+              <span>
+                <strong>Add 2-Pack Refill Pouch (+$12.00 per kit)</strong><br />
+                <span style="font-size: 0.85rem; color: var(--muted);">
+                  Extends diffuser life by 60 days without replacing the vent clip hardware.
+                </span>
+              </span>
+            </label>
+
+            <div class="form-row">
+              <div>
+                <label class="field-label" for="qty">Quantity</label>
+                <select id="qty" name="qty" class="control-input">
+                  <option value="1">1</option>
+                  <option value="2">2</option>
+                  <option value="3">3</option>
+                  <option value="4">4</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-label" for="customer-email">Demo Email (Fake Info)</label>
+                <input
+                  type="email"
+                  id="customer-email"
+                  class="control-input"
+                  placeholder="driver@example.test"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="summary-box" aria-live="polite">
+              <div class="summary-line">
+                <span>Selected Scent</span>
+                <strong id="sum-scent">None selected</strong>
+              </div>
+              <div class="summary-line">
+                <span>Starter Kit ($28.00 × <span id="sum-qty">1</span>)</span>
+                <span id="sum-base">$28.00</span>
+              </div>
+              <div class="summary-line">
+                <span>Refill Option</span>
+                <span id="sum-refill">$0.00</span>
+              </div>
+              <div class="summary-total">
+                <span>Demo Total</span>
+                <span id="sum-total">$28.00</span>
+              </div>
+            </div>
+
+            <button type="submit" class="btn-primary">Place Exit Fresh Demo Order</button>
+            <p style="margin: 0.6rem 0 0; font-size: 0.8rem; color: var(--muted);">
+              Demo checkout only — no payment collected. Saves to browser storage and persists across reload.
+            </p>
+          </form>
+
+          <div id="status-msg" role="status" aria-live="polite"></div>
+        </section>
+
+        <aside class="card" aria-labelledby="history-heading">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <h2 id="history-heading" style="margin: 0; font-size: 1.15rem;">
+              Saved Demo Orders (<span id="order-count">0</span>)
+            </h2>
+            <button type="button" id="clear-orders" class="btn-secondary">Clear</button>
+          </div>
+          <p style="font-size: 0.85rem; color: var(--muted); margin-bottom: 0.75rem;">
+            Reload this page after placing an order to verify persistence.
+          </p>
+          <ul id="order-list" class="history-list"></ul>
+        </aside>
+      </div>
+    </main>
+
+    <script>
+      const BASE_PRICE = 28;
+      const REFILL_PRICE = 12;
+      const STORAGE_KEY = "exit_fresh_demo_orders_v1";
+
+      const form = document.getElementById("exit-fresh-form");
+      const refillCheckbox = document.getElementById("refill-checkbox");
+      const qtySelect = document.getElementById("qty");
+      const emailInput = document.getElementById("customer-email");
+
+      const sumScent = document.getElementById("sum-scent");
+      const sumQty = document.getElementById("sum-qty");
+      const sumBase = document.getElementById("sum-base");
+      const sumRefill = document.getElementById("sum-refill");
+      const sumTotal = document.getElementById("sum-total");
+      const statusMsg = document.getElementById("status-msg");
+
+      const orderList = document.getElementById("order-list");
+      const orderCount = document.getElementById("order-count");
+      const clearOrdersBtn = document.getElementById("clear-orders");
+
+      function getSelectedScent() {
+        const checked = form.querySelector('input[name="scent"]:checked');
+        return checked ? checked.value : "";
+      }
+
+      function updateSummary() {
+        const scent = getSelectedScent();
+        const qty = Number(qtySelect.value) || 1;
+        const hasRefill = refillCheckbox.checked;
+
+        const baseTotal = qty * BASE_PRICE;
+        const refillTotal = hasRefill ? qty * REFILL_PRICE : 0;
+        const grandTotal = baseTotal + refillTotal;
+
+        sumScent.textContent = scent || "None selected";
+        sumQty.textContent = String(qty);
+        sumBase.textContent = `$${baseTotal}.00`;
+        sumRefill.textContent = hasRefill ? `+$${refillTotal}.00 (2-Pack)` : "$0.00";
+        sumTotal.textContent = `$${grandTotal}.00`;
+      }
+
+      form.addEventListener("change", updateSummary);
+
+      function loadOrders() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          return raw ? JSON.parse(raw) : [];
+        } catch {
+          return [];
+        }
+      }
+
+      function renderOrders() {
+        const orders = loadOrders();
+        orderCount.textContent = String(orders.length);
+        orderList.innerHTML = "";
+
+        if (orders.length === 0) {
+          const li = document.createElement("li");
+          li.className = "history-item";
+          li.textContent = "No Exit Fresh demo orders saved yet.";
+          orderList.appendChild(li);
+          return;
