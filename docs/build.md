@@ -48,8 +48,8 @@ The site is published to GitHub Pages by GitHub Actions. It runs `npm test` befo
 
 | Version | Result |
 | --- | --- |
-| A | **Waiting.** Asked in [issue #6](https://github.com/KonradSikorski5/is117-group-business/issues/6) |
-| B | **Waiting.** Asked in [issue #6](https://github.com/KonradSikorski5/is117-group-business/issues/6) |
+| A | **Waiting.** Asked in [issue #6](https://github.com/KonradSikorski5/is117-group-business/issues/6) and on Discord (Dec 3), followed up Dec 6. No reply yet |
+| B | **Waiting.** Asked in [issue #6](https://github.com/KonradSikorski5/is117-group-business/issues/6) and on Discord (Dec 3), followed up Dec 6. No reply yet |
 
 ## Version we'd launch
 
