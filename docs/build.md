@@ -34,9 +34,9 @@ The site is published to GitHub Pages by GitHub Actions. It runs `npm test` befo
 | --- | --- |
 | S1: all 4 kit items listed | Pass. Automated test, and seen on the live page |
 | S2: total with and without a refill | Pass. Automated test: $18.00, and $23.00 with the refill. Same numbers on the live page (Dec 2) |
-| Phone layout (375px wide) | Pass. No sideways scrolling on the live page (Nov 29) |
-| Keyboard focus and accessibility | Pass. Every link shows a focus outline, and an axe scan found 0 problems (Nov 24) |
-| Every link opens | Pass (checked with a script on Dec 3) |
+| Phone layout (375px wide) | Pass on A and B. No sideways scrolling on the live pages (A on Nov 29, both again Dec 6) |
+| Keyboard focus and accessibility | Pass. Every link shows a focus outline (Nov 24). On Dec 6 an axe scan of the live A and B found 1 problem on both: the "No demo orders yet" text was too light a gray. We made it darker ([commit 9b095cf](https://github.com/KonradSikorski5/is117-group-business/commit/9b095cf)) and the scan now finds 0 problems on both (Konrad) |
+| Every link opens | Pass on A and B (checked with a script on Dec 3 and again Dec 6) |
 | S3: scent required | Pass. Ordering with no scent shows an error and saves nothing (Konrad, Dec 6) |
 | S4: bad email saves nothing | Pass. `not-an-email` shows an error and saves nothing (Konrad, Dec 6) |
 | S4: order saved and found after reload | Pass on both. B: EF-66088, $23.00. A at phone width: EF-85213, $23.00. Same order, refill line, and total after reload (Konrad, Dec 6) |
