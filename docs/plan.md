@@ -59,11 +59,11 @@ Professor Williams asked each partner to review the other's flow, and to record 
 
 | Test | Where it runs | What saves the order | Tester | Result |
 | --- | --- | --- | --- | --- |
-| Browser demo, Version A | Live site on GitHub Pages | Browser storage (`localStorage`) | Safwaan | Pending: needs the checkout (S4) |
-| Browser demo, Version B | Live site on GitHub Pages | Browser storage (`localStorage`) | Konrad | Pending: needs Version B and the checkout |
-| Server test (optional) | Run locally | SQLite database | Whoever builds it | Pending, recorded separately from the browser demo |
+| Browser demo, Version A | His local copy of the site | Browser storage (`localStorage`) | Safwaan | **Passed, Dec 6.** Same order number, refill line, and total after reload ([his comment](https://github.com/KonradSikorski5/is117-group-business/issues/5#issuecomment-7459591427)) |
+| Browser demo, Version B | PR #9 branch, run in a browser before merging | Browser storage (`localStorage`) | Konrad | **Passed, Dec 6.** Order EF-66088, `+$5.00` refill line, and $23.00 total came back after reload ([my comment](https://github.com/KonradSikorski5/is117-group-business/issues/5#issuecomment-7463219046)) |
+| Server test (optional) | Run locally | SQLite database | Nobody | **Not built.** We kept the store browser-only, so there's no server test to report |
 
-We'll fill in each result with a link once the checkout is built. Safwaan's build and retest are tracked in [issue #5](https://github.com/KonradSikorski5/is117-group-business/issues/5). The group final is due Dec 7.
+Safwaan built the checkout in [PR #9](https://github.com/KonradSikorski5/is117-group-business/pull/9), which Konrad reviewed, tested, and merged on Dec 6.
 
 ## Team work plan
 

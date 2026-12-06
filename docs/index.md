@@ -20,7 +20,7 @@ The kit is meant to sell online first. Gas stations, auto parts stores, and camp
 |---|---|
 | See what we found and why we chose our audience | [Research findings](/research) |
 | Open the original competitor pages | [Sources & check dates](/sources) |
-| Try the store (Version A, demo only) | [Exit Fresh store](https://konradsikorski5.github.io/is117-group-business/store/a.html) |
+| Try the store (demo only) | [Version A](https://konradsikorski5.github.io/is117-group-business/store/a.html) · [Version B](https://konradsikorski5.github.io/is117-group-business/store/b.html) |
 | See what we plan to build and who does what | [Group plan](/plan) |
 | See both store versions, who built what, and our checks | [Build A/B](/build) |
 | See the outside tester, our fix, and their retry | [Improve](/improve) |

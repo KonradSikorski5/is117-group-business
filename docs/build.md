@@ -7,16 +7,16 @@ Exit Fresh is a **fictional class demo**. No real product, payment, or customer 
 | Version | Live | Status |
 | --- | --- | --- |
 | A, kit first (clean grid) | [store/a.html](https://konradsikorski5.github.io/is117-group-business/store/a.html) | **Live.** Built by Konrad, reviewed and approved by Safwaan ([PR #4](https://github.com/KonradSikorski5/is117-group-business/pull/4)) |
-| B, checklist first (bold look) | Not live yet | **In progress.** Safwaan's part ([issue #5](https://github.com/KonradSikorski5/is117-group-business/issues/5)) |
+| B, checklist first (bold look) | [store/b.html](https://konradsikorski5.github.io/is117-group-business/store/b.html) | **Live.** Built by Safwaan, reviewed, tested, and merged by Konrad ([PR #9](https://github.com/KonradSikorski5/is117-group-business/pull/9), Dec 6) |
 
-Both versions share the same code for the kit list and prices (`docs/public/store/pricing.js` and `store.js`), so A and B always show the same items and totals.
+Both versions share the same code (`docs/public/store/pricing.js` and `store.js`): Konrad's kit list and price summary, and Safwaan's scent picker and checkout. So A and B always show the same items, scents, and totals. Only the order and look change.
 
 ## Who built what, and who checked it
 
 | Person | GitHub | Built | Checked for the other person |
 | --- | --- | --- | --- |
-| Konrad Sikorski | [KonradSikorski5](https://github.com/KonradSikorski5) | Version A page, "What's inside" list (S1), price summary and total (S2), shared price code and its tests | Will review Safwaan's Version B, scent picker, and checkout when his PR is ready, and run the retest from our [plan](/plan#partner-flow-retest-from-instructor-feedback-dec-1) |
-| Safwaan Arif | [safwaanarif](https://github.com/safwaanarif) | In progress: Version B page, scent picker with Unscented and refill (S3), demo checkout and order history (S4) | Reviewed and approved Konrad's Version A in [PR #4](https://github.com/KonradSikorski5/is117-group-business/pull/4) (Nov 29) |
+| Konrad Sikorski | [KonradSikorski5](https://github.com/KonradSikorski5) | Version A page, "What's inside" list (S1), price summary and total (S2), shared price code and its tests ([PR #4](https://github.com/KonradSikorski5/is117-group-business/pull/4)) | Reviewed and tested Safwaan's [PR #9](https://github.com/KonradSikorski5/is117-group-business/pull/9) before merging, and ran the retest on Version B: **passed** ([comment](https://github.com/KonradSikorski5/is117-group-business/issues/5#issuecomment-7463219046)) |
+| Safwaan Arif | [safwaanarif](https://github.com/safwaanarif) | Version B page, scent picker with 3 scents + Unscented and the refill (S3), demo checkout and order history (S4) ([PR #9](https://github.com/KonradSikorski5/is117-group-business/pull/9)) | Reviewed and approved Konrad's Version A in [PR #4](https://github.com/KonradSikorski5/is117-group-business/pull/4) (Nov 29), and ran the retest on Version A: **passed** ([comment](https://github.com/KonradSikorski5/is117-group-business/issues/5#issuecomment-7459591427)) |
 
 ## Setup
 
@@ -28,7 +28,7 @@ npm run docs:build  # builds the site, including the store pages
 
 The site is published to GitHub Pages by GitHub Actions. It runs `npm test` before every build.
 
-## Checks run so far (Version A)
+## Checks we ran
 
 | Check from our plan | Result |
 | --- | --- |
@@ -37,7 +37,10 @@ The site is published to GitHub Pages by GitHub Actions. It runs `npm test` befo
 | Phone layout (375px wide) | Pass. No sideways scrolling on the live page (Nov 29) |
 | Keyboard focus and accessibility | Pass. Every link shows a focus outline, and an axe scan found 0 problems (Nov 24) |
 | Every link opens | Pass (checked with a script on Dec 3) |
-| Order saved and found again after reload | **Not yet.** It needs the checkout (S4), which is Safwaan's part |
+| S3: scent required | Pass. Ordering with no scent shows an error and saves nothing (Konrad, Dec 6) |
+| S4: bad email saves nothing | Pass. `not-an-email` shows an error and saves nothing (Konrad, Dec 6) |
+| S4: order saved and found after reload | Pass on both. B: EF-66088, $23.00. A at phone width: EF-85213, $23.00. Same order, refill line, and total after reload (Konrad, Dec 6) |
+| Partner retest (Unscented + refill, reload) | Pass both ways. See the [retest table](/plan#partner-flow-retest-from-instructor-feedback-dec-1) |
 
 ## Outside tester (no coaching)
 
@@ -45,12 +48,12 @@ The site is published to GitHub Pages by GitHub Actions. It runs `npm test` befo
 
 | Version | Result |
 | --- | --- |
-| A | **Waiting.** The test needs checkout, which isn't built yet |
-| B | **Waiting.** Version B isn't built yet |
+| A | **Waiting.** Asked in [issue #6](https://github.com/KonradSikorski5/is117-group-business/issues/6) |
+| B | **Waiting.** Asked in [issue #6](https://github.com/KonradSikorski5/is117-group-business/issues/6) |
 
 ## Version we'd launch
 
-**Not chosen yet.** We'll choose after the outside tester tries both versions, and write the reason here.
+**Version A (kit first), Konrad's pick.** Our customer is a commuting student who wants to buy fast, and A shows what's inside, the price, and the scent picker before anything else. Both versions passed the same task in our partner retests, so this isn't based on a tester yet. If the outside tester in #6 finds B easier, we'll switch.
 
 ## AI help
 
