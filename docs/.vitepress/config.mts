@@ -8,12 +8,15 @@ export default defineConfig({
   lastUpdated: true,
   themeConfig: {
     nav: [
+      { text: 'Try the store', link: 'https://konradsikorski5.github.io/is117-group-business/store/a.html', target: '_self' },
       { text: 'Research', link: '/research' },
       { text: 'Sources', link: '/sources' },
       { text: 'Plan', link: '/plan' },
       { text: 'Build A/B', link: '/build' },
       { text: 'Improve', link: '/improve' },
-      { text: 'Team & reviews', link: '/team' }
+      { text: 'Team & reviews', link: '/team' },
+      { text: 'Case study', link: 'https://konradsikorski5.github.io/portfolio/projects/exit-fresh' },
+      { text: 'Code', link: 'https://github.com/KonradSikorski5/is117-group-business' }
     ],
     sidebar: [
       { text: 'Start here', items: [{ text: 'Overview', link: '/' }] },
