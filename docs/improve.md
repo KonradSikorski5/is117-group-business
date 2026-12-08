@@ -10,7 +10,7 @@ Group: **Konrad Sikorski** ([KonradSikorski5](https://github.com/KonradSikorski5
 
 | Step | Result |
 | --- | --- |
-| A student outside our team tries the task without coaching ([issue #6](https://github.com/KonradSikorski5/is117-group-business/issues/6)) | **Waiting.** Both versions are live now. Asked José Enrique and Vincent Steiner on Discord (Dec 3). Konrad followed up with José on Dec 6, and José said he was still working on it. Not done as of Dec 7 |
+| A student outside our team tries the task without coaching ([issue #6](https://github.com/KonradSikorski5/is117-group-business/issues/6)) | **Waiting on Vincent Steiner.** Both versions are live. We asked José Enrique and Vincent Steiner on Discord (Dec 3). José said on Dec 6 he was still working on it and hasn't replied since, so Vincent is now our tester. He agreed on Discord on Dec 8. Not done yet |
 | Where they got stuck | Waiting |
 | Our change (linked commit) | Waiting |
 | Same tester tries again | Waiting |

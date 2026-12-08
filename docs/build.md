@@ -48,8 +48,8 @@ The site is published to GitHub Pages by GitHub Actions. It runs `npm test` befo
 
 | Version | Result |
 | --- | --- |
-| A | **Waiting.** Asked in [issue #6](https://github.com/KonradSikorski5/is117-group-business/issues/6) and on Discord (Dec 3), followed up Dec 6. José said he was still working on it |
-| B | **Waiting.** Asked in [issue #6](https://github.com/KonradSikorski5/is117-group-business/issues/6) and on Discord (Dec 3), followed up Dec 6. José said he was still working on it |
+| A | **Waiting.** Asked in [issue #6](https://github.com/KonradSikorski5/is117-group-business/issues/6) and on Discord (Dec 3), followed up Dec 6. José Enrique hasn't replied since, so Vincent Steiner (outside our team) agreed on Discord on Dec 8 to test both versions. Waiting on his comment |
+| B | **Waiting.** Asked in [issue #6](https://github.com/KonradSikorski5/is117-group-business/issues/6) and on Discord (Dec 3), followed up Dec 6. José Enrique hasn't replied since, so Vincent Steiner (outside our team) agreed on Discord on Dec 8 to test both versions. Waiting on his comment |
 
 ## Version we'd launch
 
