@@ -30,14 +30,47 @@ title: Exit Fresh
 
 <div class="home">
 
+<section class="home-section" aria-labelledby="versions-title">
+  <div class="home-section-head">
+    <h2 id="versions-title">Try both versions</h2>
+    <p>Same kit, same price, same checkout. Only the order of the page changes.</p>
+  </div>
+  <div class="version-grid">
+    <a class="version-card" href="./store/a.html" target="_self">
+      <img src="/images/exit-fresh-a.jpg" alt="Version A: the kit, scent picker, and full total side by side" width="1280" height="800" loading="lazy" />
+      <div class="version-text">
+        <strong>Version A: kit first</strong>
+        <span>Built by Konrad. What's inside, the scent picker, and the full price come first. This is the one we'd launch.</span>
+        <span class="skill-link">Open Version A</span>
+      </div>
+    </a>
+    <a class="version-card" href="./store/b.html" target="_self">
+      <img src="/images/exit-fresh-b.jpg" alt="Version B: a free 5-minute car reset checklist before the kit" width="1280" height="800" loading="lazy" />
+      <div class="version-text">
+        <strong>Version B: checklist first</strong>
+        <span>Built by Safwaan. A free 5-minute car reset checklist comes first, then the kit.</span>
+        <span class="skill-link">Open Version B</span>
+      </div>
+    </a>
+  </div>
+</section>
 
 
+
+
+
+
+
+</div>
+
+<div class="home-band">
+<div class="home-band-inner">
 <section class="home-section" aria-labelledby="steps-title">
   <div class="home-section-head">
     <h2 id="steps-title">How we built it</h2>
     <p>Each step has its own page.</p>
   </div>
-  <div class="skill-grid steps-grid">
+  <div class="skill-grid steps-grid plain-steps">
     <div class="skill-item">
       <h3>1. Research</h3>
       <p>We checked Chemical Guys, Armor All, and Little Trees, then picked commuting students as the customer.</p>
@@ -70,6 +103,5 @@ title: Exit Fresh
     </div>
   </div>
 </section>
-
-
+</div>
 </div>

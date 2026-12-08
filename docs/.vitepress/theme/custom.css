@@ -503,3 +503,235 @@
 .home-page .VPLocalNav {
   display: none;
 }
+
+/* Color flow: navy top, white projects, light blue skills band, navy footer */
+.home {
+  padding-bottom: 64px !important;
+}
+
+.home-band {
+  background: #eef3fc;
+  border-top: 1px solid #dbe6ff;
+}
+
+.home-band-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 8px 24px 64px;
+}
+
+.home-band .home-section {
+  margin-top: 48px;
+}
+
+.home-band h2 {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #0f1f3d;
+}
+
+.home-band .home-section-head p {
+  color: #475569;
+}
+
+.home-band .skill-grid {
+  display: grid;
+  gap: 20px;
+}
+
+.home-band a.skill-item {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid #dbe6ff;
+  border-top: 3px solid #1d4ed8;
+  border-radius: 12px;
+  background: #fff;
+  color: #0f1f3d;
+  text-decoration: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.home-band a.skill-item:hover,
+.home-band a.skill-item:focus-visible {
+  border-color: #93b4ff;
+  border-top-color: #1d4ed8;
+  box-shadow: 0 6px 18px rgb(15 31 61 / 8%);
+}
+
+.home-band .skill-item img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  object-position: top left;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.skill-text {
+  padding: 18px 20px 20px;
+}
+
+.home-band .skill-item h3 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.home-band .skill-item p {
+  margin: 8px 0 12px;
+  color: #475569;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.skill-link {
+  color: #1d4ed8;
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.home-band a.skill-item:hover .skill-link {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.band-more {
+  margin: 24px 0 0;
+}
+
+.band-more a {
+  color: #1d4ed8;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.band-more a:hover {
+  text-decoration: underline;
+}
+
+@media (min-width: 768px) {
+  .home-band-inner {
+    padding: 8px 32px 72px;
+  }
+
+  .home-band .skill-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Navy footer to close the page */
+.VPFooter {
+  background: #0f1f3d !important;
+  border-top: 0 !important;
+  color: #cbd5e1;
+}
+
+.VPFooter .message {
+  color: #cbd5e1 !important;
+}
+
+.VPFooter .message a {
+  color: #fff !important;
+  font-weight: 500;
+}
+
+.VPFooter .copyright {
+  color: #a5b4cf;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-band a.skill-item {
+    transition: none;
+  }
+}
+
+/* Step cards have no pictures, so give them padding back */
+.home-band .plain-steps .skill-item {
+  padding: 20px;
+  border: 1px solid #dbe6ff;
+  border-top: 3px solid #1d4ed8;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.home-band .plain-steps .skill-item a {
+  color: #1d4ed8;
+  font-weight: 600;
+  font-size: 15px;
+  text-decoration: none;
+}
+
+.version-grid {
+  display: grid;
+  gap: 24px;
+}
+
+.home a.version-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #fff;
+  color: #0f1f3d;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.home a.version-card:hover,
+.home a.version-card:focus-visible {
+  border-color: #93b4ff;
+  box-shadow: 0 6px 18px rgb(15 31 61 / 8%);
+}
+
+.version-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.version-text {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px 20px 20px;
+}
+
+.version-text strong {
+  font-size: 19px;
+}
+
+.version-text span {
+  color: #475569;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.version-text .skill-link {
+  margin-top: 6px;
+  color: #1d4ed8;
+  font-weight: 600;
+}
+
+@media (min-width: 768px) {
+  .version-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Code blocks: dark, readable text instead of pale syntax colors */
+.vp-doc div[class*='language-'] > span.lang {
+  color: #475569;
+}
+
+.vp-doc div[class*='language-'] code .line span {
+  color: #1e293b !important;
+}
