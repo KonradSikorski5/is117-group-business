@@ -32,7 +32,8 @@ export default defineConfig({
     outline: { level: [2, 3], label: 'On this page' },
     search: { provider: 'local' },
     footer: {
-      message: 'Class project for IS117-005 (NJIT). Exit Fresh is a fictional business; competitor facts come from official pages checked 2026-11-15.'
+      message: '<a href="/is117-group-business/sources">Sources</a> · <a href="https://github.com/KonradSikorski5/is117-group-business">Code on GitHub</a> · <a href="https://konradsikorski5.github.io/portfolio/projects/exit-fresh">Konrad\'s project page</a> · <a href="https://konradsikorski5.github.io/portfolio/">Konrad\'s portfolio</a>',
+      copyright: 'Class project for IS117-005 (NJIT). Exit Fresh is a fictional business. Demo orders are never charged or shipped.'
     }
   }
 })

@@ -102,7 +102,7 @@ function initScentAndCheckout() {
 
       <button
         type="submit"
-        style="padding: 0.7rem 1rem; background: #1f4e5f; color: #fff; border: none; border-radius: 6px; font-weight: 700; cursor: pointer;"
+        style="padding: 0.7rem 1rem; background: #1e3a8a; color: #fff; border: none; border-radius: 6px; font-weight: 700; cursor: pointer;"
       >
         Place Demo Order
       </button>

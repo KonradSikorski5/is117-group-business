@@ -1,21 +1,86 @@
-/* Exit Fresh colors, matching the store. */
+/* White, navy, and royal blue (same look as my portfolio). */
 :root {
-  --vp-c-brand-1: #1f4f5c;
-  --vp-c-brand-2: #173d48;
-  --vp-c-brand-3: #1f4f5c;
-  --vp-c-brand-soft: rgb(31 79 92 / 10%);
+  --vp-c-brand-1: #1d4ed8;
+  --vp-c-brand-2: #1e40af;
+  --vp-c-brand-3: #1d4ed8;
+  --vp-c-brand-soft: rgb(29 78 216 / 10%);
+}
+
+/* Screenshots: soft border and rounded corners so they sit on the page. */
+.vp-doc img {
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 6%);
+}
+
+/* Home page project cards: picture, name, one line. */
+.project-cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.vp-doc a.project-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 10px 14px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 10px;
+  color: var(--vp-c-text-1);
+  text-decoration: none;
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.vp-doc a.project-card:hover,
+.vp-doc a.project-card:focus-visible {
+  border-color: var(--vp-c-brand-1);
+  transform: translateY(-2px);
+}
+
+.vp-doc .project-card img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top;
+  margin-bottom: 6px;
+  box-shadow: none;
+}
+
+.vp-doc .project-card span {
+  font-size: 14px;
+  color: var(--vp-c-text-2);
+  line-height: 1.4;
+}
+
+@media (min-width: 640px) {
+  .project-cards {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vp-doc a.project-card {
+    transition: none;
+  }
+
+  .vp-doc a.project-card:hover {
+    transform: none;
+  }
 }
 
 /* ---------- Home page ---------- */
 .home {
-  --ink: #1f2937;
-  --muted: #4b5563;
-  --line: #e5e7eb;
-  --soft: #f6f7f8;
-  --accent: #1f4f5c;
+  --ink: #0f1f3d;
+  --muted: #475569;
+  --line: #e2e8f0;
+  --soft: #eff4ff;
+  --accent: #1d4ed8;
   max-width: 1120px;
   margin: 0 auto;
-  padding: 48px 24px 72px;
+  padding: 0 24px 72px;
   color: var(--ink);
 }
 
@@ -88,8 +153,8 @@
 
 .home-button.primary:hover,
 .home-button.primary:focus-visible {
-  background: #173d48;
-  border-color: #173d48;
+  background: #1e40af;
+  border-color: #1e40af;
 }
 
 .home-button svg {
@@ -312,8 +377,129 @@
   }
 }
 
+/* Home page has its links in the middle, so no top bar or "Return to top" bar. */
+.home-page .VPLocalNav {
+  display: none;
+}
+
+.VPFooter .message a {
+  color: var(--vp-c-brand-1);
+  font-weight: 500;
+}
+
+/* Navy band at the top of the home page */
+.home-hero {
+  --ink: #0f1f3d;
+  --muted: #475569;
+  --line: #e2e8f0;
+  --soft: #eff4ff;
+  --accent: #1d4ed8;
+  background: #0f1f3d;
+  color: #fff;
+}
+
+.home-hero-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 48px 24px;
+}
+
+.home-hero .home-intro {
+  color: #fff;
+}
+
+.home-hero h1 {
+  margin: 0;
+  font-size: 44px;
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+
+.home-hero .home-eyebrow {
+  color: #93b4ff;
+}
+
+.home-hero .home-lead {
+  color: #cbd5e1;
+}
+
+.home-hero .home-button {
+  border-color: rgb(255 255 255 / 35%);
+  background: transparent;
+  color: #fff;
+}
+
+.home-hero .home-button:hover,
+.home-hero .home-button:focus-visible {
+  border-color: #fff;
+  background: rgb(255 255 255 / 8%);
+}
+
+.home-hero .home-button.primary {
+  border-color: #fff;
+  background: #fff;
+  color: #0f1f3d;
+}
+
+.home-hero .home-button.primary:hover,
+.home-hero .home-button.primary:focus-visible {
+  background: #dbe6ff;
+  border-color: #dbe6ff;
+}
+
+.home-hero .home-facts {
+  border-color: rgb(255 255 255 / 15%);
+  background: #172a4f;
+}
+
+.home-hero .home-facts div {
+  border-color: rgb(255 255 255 / 12%);
+}
+
+.home-hero .home-facts dt {
+  color: #93b4ff;
+}
+
+.home-hero .home-facts dd {
+  color: #fff;
+}
+
+.home .home-section:first-of-type {
+  margin-top: 48px;
+}
+
+.home .work-tags li {
+  border-color: #dbe6ff;
+  background: #eff4ff;
+  color: #1e3a8a;
+}
+
+.home .skill-item {
+  border-top: 3px solid #1d4ed8;
+}
+
+.home .work-card:hover {
+  border-color: #93b4ff;
+}
+
+@media (min-width: 768px) {
+  .home-hero-inner {
+    padding: 72px 32px;
+  }
+
+  .home-hero h1 {
+    font-size: 56px;
+  }
+}
+
 @media (min-width: 768px) {
   .steps-grid {
     grid-template-columns: repeat(3, 1fr);
   }
+}
+
+.home-page .VPLocalNav {
+  display: none;
 }

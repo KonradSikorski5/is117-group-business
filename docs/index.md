@@ -1,11 +1,12 @@
 ---
 layout: page
 sidebar: false
+pageClass: home-page
 title: Exit Fresh
 ---
 
-<div class="home">
-
+<div class="home-hero">
+<div class="home-hero-inner">
 <section class="home-intro" aria-label="About Exit Fresh">
   <div>
     <p class="home-eyebrow">IS117 team project · Konrad Sikorski and Safwaan Arif</p>
@@ -24,6 +25,12 @@ title: Exit Fresh
     <div><dt>Still in progress</dt><dd>A tester from outside our team trying both versions</dd></div>
   </dl>
 </section>
+</div>
+</div>
+
+<div class="home">
+
+
 
 <section class="home-section" aria-labelledby="steps-title">
   <div class="home-section-head">
@@ -64,9 +71,5 @@ title: Exit Fresh
   </div>
 </section>
 
-<div class="home-more">
-  <p><strong>Also here:</strong> <a href="https://konradsikorski5.github.io/portfolio/projects/exit-fresh">Konrad's project page</a> · <a href="https://konradsikorski5.github.io/portfolio/">Konrad's portfolio</a></p>
-  <p>Exit Fresh is a fictional business for a class project. Demo orders are never charged or shipped. AI (Claude) helped write the code and pages; we checked the results ourselves.</p>
-</div>
 
 </div>

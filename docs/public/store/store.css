@@ -1,13 +1,13 @@
 /* Exit Fresh store. Version A: clean grid with lots of white space. */
 :root {
-  --ink: #12232b;
-  --muted: #3e5560;
+  --ink: #0f1f3d;
+  --muted: #475569;
   --paper: #ffffff;
-  --soft: #f2f6f7;
-  --line: #c9d6da;
-  --brand: #1f4e5f;
+  --soft: #f3f6fc;
+  --line: #cbd5e1;
+  --brand: #1e3a8a;
   --accent: #f2c14e;
-  --focus: #1f4e5f;
+  --focus: #1e3a8a;
   --space: 1.25rem;
 }
 
