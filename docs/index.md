@@ -1,33 +1,72 @@
-# Exit Fresh
+---
+layout: page
+sidebar: false
+title: Exit Fresh
+---
 
-**A small interior car-care kit that comes with a scent.** It fits in the glovebox: cleaning wipes, a microfiber cloth, a detail brush, and a vent-clip air freshener in the scent you pick.
+<div class="home">
 
-IS117-005 group business project · Team: Konrad Sikorski (KonradSikorski5) and Safwaan (safwaanarif) · Research checkpoint, Nov 16, 2026
+<section class="home-intro" aria-label="About Exit Fresh">
+  <div>
+    <p class="home-eyebrow">IS117 team project · Konrad Sikorski and Safwaan Arif</p>
+    <h1>Exit Fresh</h1>
+    <p class="home-lead">A small car cleaning kit for students who commute: wipes, a cloth, a brush, and a scent you pick. Pick a scent, see the full price, place a demo order, and it's still there after you reload.</p>
+    <div class="home-buttons">
+      <a class="home-button primary" href="./store/a.html" target="_self">Try Version A</a>
+      <a class="home-button" href="./store/b.html" target="_self">Try Version B</a>
+      <a class="home-button" href="https://github.com/KonradSikorski5/is117-group-business">Code on GitHub</a>
+    </div>
+  </div>
+  <dl class="home-facts">
+    <div><dt>Konrad built</dt><dd>Version A, the "What's inside" list, and the price code with tests</dd></div>
+    <div><dt>Safwaan built</dt><dd>Version B, the scent picker and refill, and checkout with order history</dd></div>
+    <div><dt>Checked</dt><dd>Each of us tested the other's version. Both retests passed</dd></div>
+    <div><dt>Still in progress</dt><dd>A tester from outside our team trying both versions</dd></div>
+  </dl>
+</section>
 
-## Research question
+<section class="home-section" aria-labelledby="steps-title">
+  <div class="home-section-head">
+    <h2 id="steps-title">How we built it</h2>
+    <p>Each step has its own page.</p>
+  </div>
+  <div class="skill-grid steps-grid">
+    <div class="skill-item">
+      <h3>1. Research</h3>
+      <p>We checked Chemical Guys, Armor All, and Little Trees, then picked commuting students as the customer.</p>
+      <a href="./research">Research findings</a>
+    </div>
+    <div class="skill-item">
+      <h3>2. Plan</h3>
+      <p>Two approaches we compared, user stories with checks, and who builds and reviews each part.</p>
+      <a href="./plan">Group plan</a>
+    </div>
+    <div class="skill-item">
+      <h3>3. Build A/B</h3>
+      <p>Version A shows the kit first. Version B starts with a free 5-minute car reset checklist.</p>
+      <a href="./build">Both versions and our checks</a>
+    </div>
+    <div class="skill-item">
+      <h3>4. Improve</h3>
+      <p>Which version we'd launch, the outside tester, and what we changed.</p>
+      <a href="./improve">Improve record</a>
+    </div>
+    <div class="skill-item">
+      <h3>Team and reviews</h3>
+      <p>Who did what, and every review issue with its fix.</p>
+      <a href="./team">Team page</a>
+    </div>
+    <div class="skill-item">
+      <h3>Sources</h3>
+      <p>Every competitor page we used, with the date we checked it.</p>
+      <a href="./sources">Sources and dates</a>
+    </div>
+  </div>
+</section>
 
-**Who would buy a small interior car-care kit with a scent, and what do they need to see before they buy it online?**
+<div class="home-more">
+  <p><strong>Also here:</strong> <a href="https://konradsikorski5.github.io/portfolio/projects/exit-fresh">Konrad's project page</a> · <a href="https://konradsikorski5.github.io/portfolio/">Konrad's portfolio</a></p>
+  <p>Exit Fresh is a fictional business for a class project. Demo orders are never charged or shipped. AI (Claude) helped write the code and pages; we checked the results ourselves.</p>
+</div>
 
-## The one workflow we are designing for
-
-**Build your kit and check out:** pick a scent → see the full price (including shipping) → add to cart.
-
-The kit is meant to sell online first. Gas stations, auto parts stores, and campus stores are a later option. This is a plan, not something we have tested.
-
-## Where to go
-
-| I want to… | Go to |
-|---|---|
-| See what we found and why we chose our audience | [Research findings](/research) |
-| Open the original competitor pages | [Sources & check dates](/sources) |
-| Try the store (demo only) | [Version A](https://konradsikorski5.github.io/is117-group-business/store/a.html) · [Version B](https://konradsikorski5.github.io/is117-group-business/store/b.html) |
-| See what we plan to build and who does what | [Group plan](/plan) |
-| See both store versions, who built what, and our checks | [Build A/B](/build) |
-| See the outside tester, our fix, and their retry | [Improve](/improve) |
-| See who did what, and the review issues | [Team, contributions & reviews](/team) |
-
-## How to read this
-
-- **Evidence** is something we saw on an official page, with a link and the date checked.
-- **Assumptions** are our guesses. They're labeled, and nothing on this site is a real customer interview.
-- **Simulated** customer answers are made up for practice and are labeled that way.
+</div>

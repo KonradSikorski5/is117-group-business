@@ -5,18 +5,16 @@ export default defineConfig({
   description: 'IS117 group business research: an interior car-care kit that comes with a scent.',
   base: '/is117-group-business/',
   cleanUrls: true,
+  appearance: false,
   lastUpdated: true,
   themeConfig: {
     nav: [
       { text: 'Try the store', link: 'https://konradsikorski5.github.io/is117-group-business/store/a.html', target: '_self' },
       { text: 'Research', link: '/research' },
-      { text: 'Sources', link: '/sources' },
       { text: 'Plan', link: '/plan' },
       { text: 'Build A/B', link: '/build' },
       { text: 'Improve', link: '/improve' },
-      { text: 'Team & reviews', link: '/team' },
-      { text: 'Case study', link: 'https://konradsikorski5.github.io/portfolio/projects/exit-fresh' },
-      { text: 'Code', link: 'https://github.com/KonradSikorski5/is117-group-business' }
+      { text: 'Team', link: '/team' }
     ],
     sidebar: [
       { text: 'Start here', items: [{ text: 'Overview', link: '/' }] },
