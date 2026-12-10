@@ -28,11 +28,13 @@ Each row links to the actual work. Anything not done yet is marked **pending**.
 | Issue | What it's for | Status |
 |---|---|---|
 | [#1 Review request: group research](https://github.com/KonradSikorski5/is117-group-business/issues/1) | Safwaan opens one source, traces one finding to its decision and check, and questions one assumption | **Reviewed Nov 15.** Decision: added an Unscented option and strength notes, and recorded his observation. Change made and issue closed Nov 16. Safwaan can comment to reopen if his retry finds a problem |
-| [#2 Plan review](https://github.com/KonradSikorski5/is117-group-business/issues/2) | Safwaan agrees on or changes the [team work plan](/plan#team-work-plan), checks one story, and questions one thing | **Reviewed Nov 15.** He agreed to the split. Decision on his refill question: a separate add-on line, priced by the server. Change made and issue closed Nov 16. Safwaan can comment to reopen if his retry finds a problem |
+| [#2 Plan review](https://github.com/KonradSikorski5/is117-group-business/issues/2) | Safwaan agrees on or changes the [team work plan](/plan#team-work-plan), checks one story, and questions one thing | **Reviewed Nov 15.** He agreed to the split. Decision on his refill question: a separate add-on line, priced in our shared price code (`pricing.js`). Change made and issue closed Nov 16. Safwaan can comment to reopen if his retry finds a problem |
 | [PR #4 Version A review](https://github.com/KonradSikorski5/is117-group-business/pull/4) | Safwaan reviews Konrad's Version A, "What's inside," and price summary | **Approved Nov 29.** He said it matches our agreed split. Merged, and issue #3 closed |
 | [PR #9 Version B review](https://github.com/KonradSikorski5/is117-group-business/pull/9) | Konrad reviews Safwaan's Version B, scent picker, and checkout | **Approved Dec 6** after testing it in a browser (errors, $23.00 total, order kept after reload). One fix after merging: the store index still said B was "coming next" |
+| [#5 Partner retest](https://github.com/KonradSikorski5/is117-group-business/issues/5) | Professor Williams asked each of us to try the other's flow: Unscented + refill, order, reload | **Both passed Dec 6.** Safwaan on Version A ([comment](https://github.com/KonradSikorski5/is117-group-business/issues/5#issuecomment-7459591427)), Konrad on Version B ([comment](https://github.com/KonradSikorski5/is117-group-business/issues/5#issuecomment-7463219046)) |
+| [#6 Outside tester](https://github.com/KonradSikorski5/is117-group-business/issues/6) | Vincent Steiner, a classmate outside our team, tries A and B with no help | **Tested Dec 8.** Both worked ($23.00). He found two problems: choices stayed checked after ordering, and he had to scroll to reach the refill box and email. We fixed both ([ab8df56](https://github.com/KonradSikorski5/is117-group-business/commit/ab8df56)) |
 
-When feedback comes in, we record the decision, the linked change, how we checked it, and the reviewer's retry before closing the issue.
+When feedback comes in, we record the decision, the linked change, and how we checked it.
 
 ## AI help
 

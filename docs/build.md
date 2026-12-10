@@ -53,7 +53,7 @@ The site is published to GitHub Pages by GitHub Actions. It runs `npm test` befo
 
 ## Version we'd launch
 
-**Version A (kit first), Konrad's pick.** Our customer is a commuting student who wants to buy fast, and A shows what's inside, the price, and the scent picker before anything else. Both versions passed the same task in our partner retests, Vincent, our outside tester, liked B's look better, but both versions worked the same for him, so we're keeping A because it gets a commuter to the price fastest.
+**Version A (kit first), Konrad's pick.** Our customer is a commuting student who wants to buy fast, and A shows what's inside, the price, and the scent picker before anything else. Both versions passed the same task in our partner retests. Vincent, our outside tester, liked B's look better, but both versions worked the same for him, so we're keeping A because it gets a commuter to the price fastest.
 
 ## AI help
 
