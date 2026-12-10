@@ -48,12 +48,12 @@ The site is published to GitHub Pages by GitHub Actions. It runs `npm test` befo
 
 | Version | Result |
 | --- | --- |
-| A | **Waiting.** Asked in [issue #6](https://github.com/KonradSikorski5/is117-group-business/issues/6) and on Discord (Dec 3), followed up Dec 6. José Enrique hasn't replied since, so Vincent Steiner (outside our team) agreed on Discord on Dec 8 to test both versions. Waiting on his comment |
-| B | **Waiting.** Asked in [issue #6](https://github.com/KonradSikorski5/is117-group-business/issues/6) and on Discord (Dec 3), followed up Dec 6. José Enrique hasn't replied since, so Vincent Steiner (outside our team) agreed on Discord on Dec 8 to test both versions. Waiting on his comment |
+| A | **Passed** (Vincent Steiner, Dec 8, [comment](https://github.com/KonradSikorski5/is117-group-business/issues/6#issuecomment-7534089035)). Orders EF-64585 and EF-33901, both $23.00, and he saw them at the bottom of the page. He noticed the choices stayed checked after ordering |
+| B | **Passed** (Vincent Steiner, Dec 8). Order EF-87387, same result. He liked B's look better (the blue checklist at the top), and said checkout on both should be tighter: he had to scroll to reach the refill box and email |
 
 ## Version we'd launch
 
-**Version A (kit first), Konrad's pick.** Our customer is a commuting student who wants to buy fast, and A shows what's inside, the price, and the scent picker before anything else. Both versions passed the same task in our partner retests, so this isn't based on a tester yet. If the outside tester in #6 finds B easier, we'll switch.
+**Version A (kit first), Konrad's pick.** Our customer is a commuting student who wants to buy fast, and A shows what's inside, the price, and the scent picker before anything else. Both versions passed the same task in our partner retests, Vincent, our outside tester, liked B's look better, but both versions worked the same for him, so we're keeping A because it gets a commuter to the price fastest.
 
 ## AI help
 

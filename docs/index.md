@@ -22,7 +22,7 @@ title: Exit Fresh
     <div><dt>Konrad built</dt><dd>Version A, the "What's inside" list, and the price code with tests</dd></div>
     <div><dt>Safwaan built</dt><dd>Version B, the scent picker and refill, and checkout with order history</dd></div>
     <div><dt>Checked</dt><dd>Each of us tested the other's version. Both retests passed</dd></div>
-    <div><dt>Still in progress</dt><dd>A tester from outside our team trying both versions</dd></div>
+    <div><dt>Still in progress</dt><dd>Outside tester Vincent Steiner passed both versions on Dec 8. We fixed what he found and are waiting on his retry</dd></div>
   </dl>
 </section>
 </div>
