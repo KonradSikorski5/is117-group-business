@@ -121,12 +121,6 @@ h1 {
   color: var(--muted);
 }
 
-.kit-art {
-  width: 100%;
-  max-width: 360px;
-  justify-self: center;
-}
-
 .grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -223,10 +217,6 @@ h1 {
   .hero,
   .grid {
     grid-template-columns: 1fr;
-  }
-
-  .kit-art {
-    max-width: 260px;
   }
 }
 
@@ -382,4 +372,147 @@ h1 {
   color: var(--muted);
   background: none;
   border-style: dashed;
+}
+
+/* Store announcement bar */
+.announcement {
+  margin: 0;
+  padding: 0.55rem 1rem;
+  background: var(--ink);
+  color: #fff;
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+/* Real photo in the hero, with the photographer credit under it */
+.hero-photo {
+  margin: 0;
+}
+
+.hero-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.hero-photo figcaption {
+  margin-top: 0.4rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+/* Order drawer: slides in from the right after an order */
+.order-drawer {
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: min(26rem, 100%);
+  max-width: 100%;
+  height: 100%;
+  max-height: 100%;
+  margin: 0;
+  padding: 1.5rem;
+  border: 0;
+  background: var(--paper);
+  color: var(--ink);
+  overflow-y: auto;
+  box-shadow: -12px 0 32px rgb(15 31 61 / 20%);
+}
+
+.order-drawer[open] {
+  animation: drawer-in 0.25s ease-out;
+}
+
+.order-drawer::backdrop {
+  background: rgb(15 31 61 / 50%);
+}
+
+@keyframes drawer-in {
+  from {
+    transform: translateX(100%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .order-drawer[open] {
+    animation: none;
+  }
+}
+
+.drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.drawer-head h2 {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+.drawer-close {
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+.drawer-item {
+  padding-block: 1rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.drawer-item p {
+  margin: 0 0 0.25rem;
+}
+
+.drawer-name {
+  font-weight: 700;
+}
+
+.drawer-lines {
+  margin: 1rem 0;
+}
+
+.drawer-lines div {
+  display: flex;
+  justify-content: space-between;
+  padding-block: 0.35rem;
+}
+
+.drawer-lines dd {
+  margin: 0;
+}
+
+.drawer-total {
+  border-top: 1px solid var(--ink);
+  font-weight: 700;
+}
+
+.drawer-note {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.drawer-button {
+  display: block;
+  margin-top: 1rem;
+  text-align: center;
+  text-decoration: none;
+}
+
+.drawer-keep {
+  display: block;
+  margin-top: 0.75rem;
 }

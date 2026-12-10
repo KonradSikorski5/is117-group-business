@@ -104,6 +104,7 @@ function initScentAndCheckout() {
   // 3. Saved orders get their own box below the store.
   const history = document.createElement("section");
   history.className = "card orders";
+  history.id = "ef-orders";
   history.setAttribute("aria-labelledby", "orders-title");
   history.innerHTML = `
     <div class="orders-head">
@@ -152,6 +153,44 @@ function initScentAndCheckout() {
       li.append(num, ` · ${o.scent} · Refill: ${o.refillLine} · Total `, total);
       orderList.append(li);
     }
+  }
+
+  // Side drawer that slides in from the right after an order, like a real store's cart.
+  const drawer = document.createElement("dialog");
+  drawer.className = "order-drawer";
+  drawer.setAttribute("aria-labelledby", "drawer-title");
+  drawer.innerHTML = `
+    <div class="drawer-head">
+      <h2 id="drawer-title">Order placed</h2>
+      <button class="drawer-close" type="button" data-drawer-close aria-label="Close">×</button>
+    </div>
+    <div class="drawer-item">
+      <p class="drawer-name">Exit Fresh kit</p>
+      <p id="drawer-scent"></p>
+      <p id="drawer-refill"></p>
+    </div>
+    <dl class="drawer-lines">
+      <div><dt>Order number</dt><dd id="drawer-number"></dd></div>
+      <div><dt>Demo shipping</dt><dd>$0.00</dd></div>
+      <div class="drawer-total"><dt>Total</dt><dd id="drawer-total"></dd></div>
+    </dl>
+    <p class="drawer-note">Class demo: nothing was charged and nothing ships.</p>
+    <a class="order-button drawer-button" href="#ef-orders" data-drawer-close>View your orders</a>
+    <button class="text-button drawer-keep" type="button" data-drawer-close>Keep shopping</button>`;
+  document.body.append(drawer);
+  drawer.querySelectorAll("[data-drawer-close]").forEach((control) => {
+    control.addEventListener("click", () => drawer.close());
+  });
+  drawer.addEventListener("click", (event) => {
+    // A click on the dark backdrop (outside the panel) closes the drawer.
+    if (event.target === drawer) drawer.close();
+  });
+  function openDrawer(order) {
+    drawer.querySelector("#drawer-scent").textContent = `Scent: ${order.scent}`;
+    drawer.querySelector("#drawer-refill").textContent = `Refill: ${order.refillLine}`;
+    drawer.querySelector("#drawer-number").textContent = order.orderNumber;
+    drawer.querySelector("#drawer-total").textContent = order.total;
+    drawer.showModal();
   }
 
   function showError(text) {
@@ -205,6 +244,7 @@ function initScentAndCheckout() {
 
     feedback.className = "feedback ok";
     feedback.textContent = `Order ${orderNumber} placed. Total ${total}. It's saved below, even after a reload.`;
+    openDrawer({ orderNumber, scent: orders[0].scent, refillLine, total });
   });
 
   clearBtn.addEventListener("click", () => {

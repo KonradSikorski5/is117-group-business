@@ -55,6 +55,18 @@ The site is published to GitHub Pages by GitHub Actions. It runs `npm test` befo
 
 **Version A (kit first), Konrad's pick.** Our customer is a commuting student who wants to buy fast, and A shows what's inside, the price, and the scent picker before anything else. Both versions passed the same task in our partner retests. Vincent, our outside tester, liked B's look better, but both versions worked the same for him, so we're keeping A because it gets a commuter to the price fastest.
 
+## Store polish (Dec 10)
+
+We made A and B look and work more like a real store. Prices, scents, and checkout rules did not change.
+
+| Change | Why | How it's honest |
+|---|---|---|
+| Real photos in the hero: A shows dashboard detailing, B shows a car air vent | A drawing of a box didn't show what the kit is for | Stock photos from Unsplash (free license), credited under each: [Luay Barani](https://unsplash.com/photos/pdMgepnEapo) and [Jamaal Cooks](https://unsplash.com/photos/AglKLBcum30). Each caption says "Not our kit" |
+| Black bar at the top: "$0.00 shipping on every order" | Real stores show shipping up front, and our promise is no surprise costs | Says it's a demo and nothing is charged or shipped |
+| Side drawer after an order, with the scent, refill, order number, and total | Real stores confirm the order in a panel from the right | Same order data the page already saves. Says nothing was charged |
+
+Checks (Konrad, Dec 10): `npm test` 4 of 4 pass. On A and B at laptop and phone width: Unscented + refill shows $23.00, the drawer shows the same order number and total, the order is still there after reload, there's no sideways scrolling, and the axe scan finds 0 problems with the drawer closed and open.
+
 ## AI help
 
 We used Claude to help write the code and these pages. Konrad chose the layout and checked the results in a real browser.
