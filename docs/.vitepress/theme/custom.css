@@ -735,3 +735,109 @@
 .vp-doc div[class*='language-'] code .line span {
   color: #1e293b !important;
 }
+
+/* Fonts: Public Sans for reading, Source Serif 4 for big headings.
+   Public Sans was made for the U.S. government's websites to be plain and easy to read. */
+:root {
+  --vp-font-family-base: 'Public Sans Variable', system-ui, sans-serif;
+}
+
+.vp-doc h1,
+.vp-doc h2,
+.home h1,
+.home h2,
+.home-hero h1 {
+  font-family: 'Source Serif 4 Variable', Georgia, serif;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.vp-doc h3,
+.home h3 {
+  font-weight: 650;
+}
+
+/* Project pages: a short "at a glance" box with the main buttons, so nobody has to dig. */
+.glance {
+  margin: 20px 0 8px;
+  padding: 20px 22px;
+  border: 1px solid #d6e0f5;
+  border-radius: 12px;
+  background: #f5f8fe;
+}
+
+.glance dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 14px 24px;
+  margin: 0;
+}
+
+.glance dt {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #1e40af;
+}
+
+.glance dd {
+  margin: 2px 0 0;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.glance-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.vp-doc .glance-actions a {
+  display: inline-block;
+  padding: 9px 16px;
+  border: 1px solid #1d4ed8;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 15px;
+  text-decoration: none;
+  color: #1d4ed8;
+  background: #fff;
+}
+
+.vp-doc .glance-actions a.primary {
+  background: #1d4ed8;
+  color: #fff;
+}
+
+.vp-doc .glance-actions a:hover {
+  border-color: #1e40af;
+  background: #1e40af;
+  color: #fff;
+}
+
+/* Screenshots side by side with a caption under each. */
+.shots {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 16px 0;
+}
+
+.shots figure {
+  margin: 0;
+}
+
+.shots figcaption {
+  margin-top: 6px;
+  font-size: 14px;
+  line-height: 1.4;
+  color: #475569;
+}
+
+@media (max-width: 640px) {
+  .shots {
+    grid-template-columns: 1fr;
+  }
+}

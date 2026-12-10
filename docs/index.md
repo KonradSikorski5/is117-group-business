@@ -1,5 +1,6 @@
 ---
 layout: page
+navbar: false
 sidebar: false
 pageClass: home-page
 title: Exit Fresh
@@ -13,16 +14,14 @@ title: Exit Fresh
     <h1>Exit Fresh</h1>
     <p class="home-lead">A small car cleaning kit for students who commute: wipes, a cloth, a brush, and a scent you pick. Pick a scent, see the full price, place a demo order, and it's still there after you reload.</p>
     <div class="home-buttons">
-      <a class="home-button primary" href="./store/a.html" target="_self">Try Version A</a>
-      <a class="home-button" href="./store/b.html" target="_self">Try Version B</a>
-      <a class="home-button" href="https://github.com/KonradSikorski5/is117-group-business">Code on GitHub</a>
+      <a class="home-button primary" href="#versions-title">See both versions ↓</a>
     </div>
   </div>
   <dl class="home-facts">
     <div><dt>Konrad built</dt><dd>Version A, the "What's inside" list, and the price code with tests</dd></div>
     <div><dt>Safwaan built</dt><dd>Version B, the scent picker and refill, and checkout with order history</dd></div>
     <div><dt>Checked</dt><dd>Each of us tested the other's version. Both retests passed</dd></div>
-    <div><dt>Still in progress</dt><dd>Outside tester Vincent Steiner passed both versions on Dec 8. We fixed what he found and are waiting on his retry</dd></div>
+    <div><dt>Outside test</dt><dd>Vincent Steiner, a classmate outside our team, passed both versions on Dec 8. We fixed what he found, and his retry is next</dd></div>
   </dl>
 </section>
 </div>
@@ -92,14 +91,9 @@ title: Exit Fresh
       <a href="./improve">Improve record</a>
     </div>
     <div class="skill-item">
-      <h3>Team and reviews</h3>
+      <h3>5. Team and reviews</h3>
       <p>Who did what, and every review issue with its fix.</p>
       <a href="./team">Team page</a>
-    </div>
-    <div class="skill-item">
-      <h3>Sources</h3>
-      <p>Every competitor page we used, with the date we checked it.</p>
-      <a href="./sources">Sources and dates</a>
     </div>
   </div>
 </section>
