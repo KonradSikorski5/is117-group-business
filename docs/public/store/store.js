@@ -62,64 +62,59 @@ const SCENTS = [
 
 function initScentAndCheckout() {
   const slot = document.getElementById("scent-picker");
-  if (!slot) return;
+  const summary = document.querySelector(".summary");
+  if (!slot || !summary) return;
 
   let selectedScent = "";
   let hasRefill = false;
 
+  // 1. Scent choices: a short list so all four fit without scrolling.
+  slot.classList.remove("slot");
   slot.innerHTML = `
-    <form id="ef-checkout-form" novalidate style="display: grid; gap: 0.9rem;">
-      <fieldset style="border: none; padding: 0; margin: 0; display: grid; gap: 0.5rem;">
-        <legend style="font-weight: 700; margin-bottom: 0.25rem;">1. Choose scent (3 scents + Unscented)</legend>
-        ${SCENTS.map(
-          (s) => `
-          <label style="display: flex; align-items: flex-start; gap: 0.5rem; padding: 0.55rem 0.7rem; border: 1px solid #cbd5e1; border-radius: 6px; cursor: pointer; background: #fff;">
-            <input type="radio" name="ef-scent" value="${s.name}" style="margin-top: 0.2rem;" />
-            <span>
-              <strong>${s.name}</strong><br />
-              <small style="color: #475569;">Strength: ${s.strength}</small>
-            </span>
-          </label>
-        `
-        ).join("")}
-      </fieldset>
-
-      <label style="display: flex; align-items: center; gap: 0.5rem; padding: 0.65rem 0.75rem; background: #f1f5f9; border-radius: 6px; cursor: pointer;">
-        <input type="checkbox" id="ef-refill" />
-        <span><strong>Add scent refill pouch</strong> (extra cartridge)</span>
-      </label>
-
-      <div style="display: grid; gap: 0.35rem;">
-        <label for="ef-email" style="font-weight: 700;">2. Demo email (fake info only)</label>
-        <input
-          type="email"
-          id="ef-email"
-          placeholder="driver@example.test"
-          required
-          style="padding: 0.55rem 0.7rem; border: 1px solid #94a3b8; border-radius: 6px; font-size: 0.95rem;"
-        />
-      </div>
-
-      <button
-        type="submit"
-        style="padding: 0.7rem 1rem; background: #1e3a8a; color: #fff; border: none; border-radius: 6px; font-weight: 700; cursor: pointer;"
-      >
-        Place Demo Order
-      </button>
-
-      <div id="ef-feedback" role="status" aria-live="polite" style="font-size: 0.9rem;"></div>
-
-      <div style="border-top: 1px solid #cbd5e1; padding-top: 0.75rem; margin-top: 0.25rem;">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-          <strong style="font-size: 0.95rem;">Order History (<span id="ef-order-count">0</span>)</strong>
-          <button type="button" id="ef-clear-orders" style="font-size: 0.78rem; padding: 0.25rem 0.55rem; cursor: pointer;">Clear</button>
-        </div>
-        <ul id="ef-order-list" style="list-style: none; padding: 0; margin: 0; display: grid; gap: 0.45rem; font-size: 0.85rem;"></ul>
-      </div>
-    </form>
+    <fieldset class="scent-grid">
+      <legend class="visually-hidden">Choose a scent</legend>
+      ${SCENTS.map(
+        (s) => `
+        <label class="scent-option">
+          <input type="radio" name="ef-scent" value="${s.name}" />
+          <span><strong>${s.name}</strong><small>${s.strength}</small></span>
+        </label>`,
+      ).join("")}
+    </fieldset>
   `;
 
-  const form = document.getElementById("ef-checkout-form");
+  // 2. Checkout sits right under the total, like a normal store's order summary.
+  // Vincent's outside test (issue #6): he had to scroll to reach the refill box and email.
+  const checkout = document.createElement("form");
+  checkout.id = "ef-checkout-form";
+  checkout.className = "checkout";
+  checkout.noValidate = true;
+  checkout.innerHTML = `
+    <label class="refill-option">
+      <input type="checkbox" id="ef-refill" />
+      <span><strong>Add a scent refill</strong> (+${money(orderTotal({ refill: true }).refill)})</span>
+    </label>
+    <label for="ef-email" class="field-label">Email (use a fake one)</label>
+    <input type="email" id="ef-email" placeholder="driver@example.test" autocomplete="off" required />
+    <button type="submit" class="order-button">Place demo order</button>
+    <div id="ef-feedback" role="status" aria-live="polite"></div>
+  `;
+  summary.querySelector(".note")?.before(checkout);
+
+  // 3. Saved orders get their own box below the store.
+  const history = document.createElement("section");
+  history.className = "card orders";
+  history.setAttribute("aria-labelledby", "orders-title");
+  history.innerHTML = `
+    <div class="orders-head">
+      <h2 id="orders-title">Your demo orders (<span id="ef-order-count">0</span>)</h2>
+      <button type="button" id="ef-clear-orders" class="text-button">Clear</button>
+    </div>
+    <p class="note">Saved in this browser. Reload the page and they're still here.</p>
+    <ul id="ef-order-list" class="order-list"></ul>
+  `;
+  document.querySelector("main .grid")?.after(history);
+
   const refillBox = document.getElementById("ef-refill");
   const emailInput = document.getElementById("ef-email");
   const feedback = document.getElementById("ef-feedback");
@@ -138,67 +133,78 @@ function initScentAndCheckout() {
   function renderOrders() {
     const orders = loadOrders();
     orderCount.textContent = String(orders.length);
-    orderList.innerHTML = "";
+    orderList.replaceChildren();
 
     if (orders.length === 0) {
       const li = document.createElement("li");
-      li.style.color = "#475569";
+      li.className = "empty";
       li.textContent = "No demo orders yet.";
-      orderList.appendChild(li);
+      orderList.append(li);
       return;
     }
 
     for (const o of orders) {
       const li = document.createElement("li");
-      li.style.cssText =
-        "padding: 0.55rem 0.65rem; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 5px;";
-      li.innerHTML = `<strong>${o.orderNumber}</strong> · Scent: ${o.scent}<br />Refill: ${o.refillLine} · <strong>Total: ${o.total}</strong>`;
-      orderList.appendChild(li);
+      const num = document.createElement("strong");
+      num.textContent = o.orderNumber;
+      const total = document.createElement("strong");
+      total.textContent = o.total;
+      li.append(num, ` · ${o.scent} · Refill: ${o.refillLine} · Total `, total);
+      orderList.append(li);
     }
   }
 
-  form.addEventListener("change", (e) => {
-    if (e.target.name === "ef-scent") {
-      selectedScent = e.target.value;
-      if (window.exitFresh && typeof window.exitFresh.setScent === "function") {
-        window.exitFresh.setScent(selectedScent);
-      }
-    }
-    if (e.target === refillBox) {
-      hasRefill = refillBox.checked;
-      if (window.exitFresh && typeof window.exitFresh.setRefill === "function") {
-        window.exitFresh.setRefill(hasRefill);
-      }
-    }
+  function showError(text) {
+    feedback.className = "feedback error";
+    feedback.textContent = text;
+  }
+
+  slot.addEventListener("change", (e) => {
+    if (e.target.name !== "ef-scent") return;
+    selectedScent = e.target.value;
+    window.exitFresh.setScent(selectedScent);
   });
 
-  form.addEventListener("submit", (e) => {
+  refillBox.addEventListener("change", () => {
+    hasRefill = refillBox.checked;
+    window.exitFresh.setRefill(hasRefill);
+  });
+
+  checkout.addEventListener("submit", (e) => {
     e.preventDefault();
     const email = emailInput.value.trim();
 
     if (!selectedScent) {
-      feedback.style.color = "#b91c1c";
-      feedback.textContent = "Error: Please pick a scent (or Unscented) before ordering.";
+      showError("Pick a scent first (or Unscented).");
+      slot.querySelector("input")?.focus();
       return;
     }
-    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      feedback.style.color = "#b91c1c";
-      feedback.textContent = "Error: Enter a valid demo email address (e.g., driver@example.test).";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      showError("Enter an email like driver@example.test.");
+      emailInput.focus();
       return;
     }
 
-    const refillLine = document.getElementById("summary-refill")?.textContent?.trim() || (hasRefill ? "Added" : "Not added");
-    const total = document.getElementById("summary-total")?.textContent?.trim() || "$18.00";
+    const refillLine = document.getElementById("summary-refill").textContent.trim();
+    const total = document.getElementById("summary-total").textContent.trim();
     const orderNumber = `EF-${Math.floor(10000 + Math.random() * 90000)}`;
 
     const orders = loadOrders();
     orders.unshift({ orderNumber, scent: selectedScent, refillLine, total });
     localStorage.setItem(ORDER_STORAGE_KEY, JSON.stringify(orders));
-
     renderOrders();
-    feedback.style.color = "#15803d";
-    feedback.textContent = `Order ${orderNumber} placed! Total: ${total}. Reload this page to confirm it stays saved.`;
+
+    // Start fresh after an order (Vincent: the choices stayed checked after ordering).
+    slot.querySelectorAll('input[name="ef-scent"]').forEach((r) => (r.checked = false));
+    refillBox.checked = false;
     emailInput.value = "";
+    selectedScent = "";
+    hasRefill = false;
+    window.exitFresh.setScent(null);
+    window.exitFresh.setRefill(false);
+
+    feedback.className = "feedback ok";
+    feedback.textContent = `Order ${orderNumber} placed. Total ${total}. It's saved below, even after a reload.`;
   });
 
   clearBtn.addEventListener("click", () => {
