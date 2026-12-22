@@ -54,10 +54,10 @@ renderSummary();
 const ORDER_STORAGE_KEY = "exit_fresh_demo_orders_v1";
 
 const SCENTS = [
-  { name: "Cedar & Rain", strength: "Medium — warm wood & clean rain" },
-  { name: "Fresh Linen", strength: "Light — crisp cotton & subtle air" },
-  { name: "Citrus Bergamot", strength: "Bright — clean peel, fresh lift" },
-  { name: "Unscented", strength: "None — zero fragrance odor neutralizer" },
+  { name: "Cedar & Rain", strength: "Medium — warm wood & clean rain", color: "#7c5a3a" },
+  { name: "Fresh Linen", strength: "Light — crisp cotton & subtle air", color: "#dbe7f5" },
+  { name: "Citrus Bergamot", strength: "Bright — clean peel, fresh lift", color: "#f2c14e" },
+  { name: "Unscented", strength: "None — zero fragrance odor neutralizer", color: "#ffffff" },
 ];
 
 function initScentAndCheckout() {
@@ -77,6 +77,7 @@ function initScentAndCheckout() {
         (s) => `
         <label class="scent-option">
           <input type="radio" name="ef-scent" value="${s.name}" />
+          <span class="scent-dot" style="background:${s.color}" aria-hidden="true"></span>
           <span><strong>${s.name}</strong><small>${s.strength}</small></span>
         </label>`,
       ).join("")}
