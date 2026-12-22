@@ -28,7 +28,10 @@ function renderSummary() {
   };
   set("#summary-scent", state.scent ?? "Not chosen yet");
   set("#summary-kit", money(totals.kit));
-  set("#summary-refill", state.refill ? `+${money(totals.refill)}` : "Not added");
+  set(
+    "#summary-refill",
+    state.refill ? `+${money(totals.refill)}` : "Not added",
+  );
   set("#summary-shipping", money(totals.shipping));
   set("#summary-total", money(totals.total));
 }
@@ -54,10 +57,26 @@ renderSummary();
 const ORDER_STORAGE_KEY = "exit_fresh_demo_orders_v1";
 
 const SCENTS = [
-  { name: "Cedar & Rain", strength: "Medium — warm wood & clean rain", color: "#7c5a3a" },
-  { name: "Fresh Linen", strength: "Light — crisp cotton & subtle air", color: "#dbe7f5" },
-  { name: "Citrus Bergamot", strength: "Bright — clean peel, fresh lift", color: "#f2c14e" },
-  { name: "Unscented", strength: "None — no added fragrance", color: "#ffffff" },
+  {
+    name: "Cedar & Rain",
+    strength: "Medium — warm wood & clean rain",
+    color: "#7c5a3a",
+  },
+  {
+    name: "Fresh Linen",
+    strength: "Light — crisp cotton & subtle air",
+    color: "#dbe7f5",
+  },
+  {
+    name: "Citrus Bergamot",
+    strength: "Bright — clean peel, fresh lift",
+    color: "#f2c14e",
+  },
+  {
+    name: "Unscented",
+    strength: "None — no added fragrance",
+    color: "#ffffff",
+  },
 ];
 
 function initScentAndCheckout() {
@@ -185,8 +204,10 @@ function initScentAndCheckout() {
   });
   function openDrawer(order) {
     drawer.querySelector("#drawer-scent").textContent = `Scent: ${order.scent}`;
-    drawer.querySelector("#drawer-refill").textContent = `Refill: ${order.refillLine}`;
-    drawer.querySelector("#drawer-paid").textContent = `Paid with: ${order.paidWith}`;
+    drawer.querySelector("#drawer-refill").textContent =
+      `Refill: ${order.refillLine}`;
+    drawer.querySelector("#drawer-paid").textContent =
+      `Paid with: ${order.paidWith}`;
     drawer.querySelector("#drawer-number").textContent = order.orderNumber;
     drawer.querySelector("#drawer-total").textContent = order.total;
     drawer.showModal();
@@ -236,7 +257,9 @@ function initScentAndCheckout() {
     <div id="ef-cart-body"></div>`;
   document.body.append(cartDrawer);
   const cartBody = cartDrawer.querySelector("#ef-cart-body");
-  cartDrawer.querySelector("[data-cart-close]").addEventListener("click", () => cartDrawer.close());
+  cartDrawer
+    .querySelector("[data-cart-close]")
+    .addEventListener("click", () => cartDrawer.close());
   cartDrawer.addEventListener("click", (event) => {
     // A click on the dark backdrop (outside the panel) closes the cart.
     if (event.target === cartDrawer) cartDrawer.close();
@@ -246,13 +269,18 @@ function initScentAndCheckout() {
   function renderCart() {
     const cart = loadCart();
     cartButton.textContent = `Cart (${cart ? 1 : 0})`;
-    cartButton.setAttribute("aria-label", `Cart, ${cart ? 1 : 0} ${cart ? "item" : "items"}`);
+    cartButton.setAttribute(
+      "aria-label",
+      `Cart, ${cart ? 1 : 0} ${cart ? "item" : "items"}`,
+    );
 
     if (!cart) {
       cartBody.innerHTML = `
         <p class="cart-empty">Your cart is empty.</p>
         <button class="text-button drawer-keep" type="button" data-cart-close>Keep shopping</button>`;
-      cartBody.querySelector("[data-cart-close]").addEventListener("click", () => cartDrawer.close());
+      cartBody
+        .querySelector("[data-cart-close]")
+        .addEventListener("click", () => cartDrawer.close());
       return;
     }
 
@@ -288,10 +316,12 @@ function initScentAndCheckout() {
     });
 
     // Checkout or Apple Pay (demo): both save the same demo order.
-    cartBody.querySelector("#ef-checkout-form").addEventListener("submit", (e) => {
-      e.preventDefault();
-      placeOrder(e.submitter?.value || "Card (demo)");
-    });
+    cartBody
+      .querySelector("#ef-checkout-form")
+      .addEventListener("submit", (e) => {
+        e.preventDefault();
+        placeOrder(e.submitter?.value || "Card (demo)");
+      });
   }
 
   // Save the order exactly like before (same key, same fields, EF-##### number).
@@ -310,7 +340,8 @@ function initScentAndCheckout() {
     const totals = orderTotal({ refill: cart.refill });
     const refillLine = cart.refill ? `+${money(totals.refill)}` : "Not added";
     const total = money(totals.total);
-    const orderNumber = `EF-${Math.floor(10000 + Math.random() * 90000)}`;
+    // Order number like a real store: EF-MMDD-12345 (month and day, then 5 random digits).
+    const orderNumber = `EF-${String(new Date().getMonth() + 1).padStart(2, "0")}${String(new Date().getDate()).padStart(2, "0")}-${Math.floor(10000 + Math.random() * 90000)}`;
 
     const orders = loadOrders();
     orders.unshift({ orderNumber, scent: cart.scent, refillLine, total });
@@ -320,7 +351,9 @@ function initScentAndCheckout() {
     // Start fresh after an order (Vincent: the choices stayed checked after ordering).
     saveCart(null);
     renderCart();
-    slot.querySelectorAll('input[name="ef-scent"]').forEach((r) => (r.checked = false));
+    slot
+      .querySelectorAll('input[name="ef-scent"]')
+      .forEach((r) => (r.checked = false));
     refillBox.checked = false;
     selectedScent = "";
     hasRefill = false;
