@@ -25,7 +25,7 @@ No fake reviews, countdowns, or "only 3 left" messages.
 
 Both use the **same** kit, price, hero copy, scents, and checkout. Only the order and look change.
 
-| | A. Kit first | B. Checklist first |
+| Compare | A. Kit first | B. Checklist first |
 | --- | --- | --- |
 | First thing shown | Kit photo, what's inside, price, and scent picker | The free "5-minute car reset" checklist, then the same kit and picker |
 | Look | Clean grid, lots of white space | Bold colors and mixed type |

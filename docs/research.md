@@ -6,7 +6,7 @@ All three references were checked on their official sites on **2026-11-15**. Lin
 
 ## Three references
 
-| | Chemical Guys: Basic Clean Interior Kit | Armor All: Air Freshening Cleaning Wipes | Little Trees: air fresheners |
+| What we checked | Chemical Guys: Basic Clean Interior Kit | Armor All: Air Freshening Cleaning Wipes | Little Trees: air fresheners |
 |---|---|---|---|
 | Type | **Direct**: an interior kit that includes a scent | **Adjacent**: cleaning and scent in one canister of wipes | **Adjacent**: scent only, no cleaning |
 | What's in it | Total Interior cleaner, Sticky Icky (a sticky gel for nooks), and New Car Smell air freshener | Wipes for dash, vinyl, fabric, carpet, consoles, and leather. Scent: New Car | Over 40 fragrances. Formats: Tree, Xtra Strength, Vent Wrap, Fiber Can, Spray |
