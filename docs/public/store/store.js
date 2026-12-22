@@ -57,7 +57,7 @@ const SCENTS = [
   { name: "Cedar & Rain", strength: "Medium — warm wood & clean rain", color: "#7c5a3a" },
   { name: "Fresh Linen", strength: "Light — crisp cotton & subtle air", color: "#dbe7f5" },
   { name: "Citrus Bergamot", strength: "Bright — clean peel, fresh lift", color: "#f2c14e" },
-  { name: "Unscented", strength: "None — zero fragrance odor neutralizer", color: "#ffffff" },
+  { name: "Unscented", strength: "None — no added fragrance", color: "#ffffff" },
 ];
 
 function initScentAndCheckout() {

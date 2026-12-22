@@ -45,9 +45,9 @@ Both use the **same** kit, price, hero copy, scents, and checkout. Only the orde
 
 ## Data, states, and limits
 
-- **Inputs:** scent (1 of 3), refill yes/no, and a fake email like `demo@example.test`. The email is checked but not saved.
-- **Data:** kit price and refill price are **demo prices** that we'll set when we build. They aren't real costs.
-- **Refill (decided in [#2](https://github.com/KonradSikorski5/is117-group-business/issues/2)):** the refill is a **separate add-on line** in the summary ("Scent refill +$X"). The order record stores it as its own field (refill: yes or no). The server works out kit + refill + shipping from its own prices, so the page summary and the saved total always match. Orders are saved in browser storage on the public site. A local SQLite server is optional. **What we built:** no server. The shared price code (`pricing.js`) adds kit + refill + shipping in the browser, and the summary and saved order both use it.
+- **Inputs:** scent (1 of 4: three scents or Unscented), refill yes/no, and a fake email like `demo@example.test`. The email is checked but not saved.
+- **Data:** kit $18.00 and refill $5.00 are **demo prices**, not real costs.
+- **Refill (decided in [#2](https://github.com/KonradSikorski5/is117-group-business/issues/2)):** the refill is a **separate add-on line** in the summary ("Scent refill +$X"). The order record stores it as its own field (refill: yes or no). The shared price code (`pricing.js`) adds kit + refill + shipping, and the summary and the saved order both use it, so they always match. Orders are saved in browser storage. We planned an optional SQLite server but didn't build it.
 - **States:** scent missing → error · ready · saving · confirmation with order number · save failed → error, with no fake success message.
 - **Limits:** Exit Fresh is fictional. There's no real product, stock, or shipping.
 
