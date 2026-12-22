@@ -84,23 +84,19 @@ function initScentAndCheckout() {
     </fieldset>
   `;
 
-  // 2. Checkout sits right under the total, like a normal store's order summary.
-  // Vincent's outside test (issue #6): he had to scroll to reach the refill box and email.
-  const checkout = document.createElement("form");
-  checkout.id = "ef-checkout-form";
-  checkout.className = "checkout";
-  checkout.noValidate = true;
-  checkout.innerHTML = `
+  // 2. Refill and "Add to cart" sit right under the total, like a normal store's order summary.
+  // Vincent's outside test (issue #6): he had to scroll to reach the refill box.
+  const buyBox = document.createElement("div");
+  buyBox.className = "checkout";
+  buyBox.innerHTML = `
     <label class="refill-option">
       <input type="checkbox" id="ef-refill" />
       <span><strong>Add a scent refill</strong> (+${money(orderTotal({ refill: true }).refill)})</span>
     </label>
-    <label for="ef-email" class="field-label">Email (use a fake one)</label>
-    <input type="email" id="ef-email" placeholder="driver@example.test" autocomplete="off" required />
-    <button type="submit" class="order-button">Place demo order</button>
+    <button type="button" id="ef-add-to-cart" class="order-button">Add to cart</button>
     <div id="ef-feedback" role="status" aria-live="polite"></div>
   `;
-  summary.querySelector(".note")?.before(checkout);
+  summary.querySelector(".note")?.before(buyBox);
 
   // 3. Saved orders get their own box below the store.
   const history = document.createElement("section");
@@ -118,7 +114,7 @@ function initScentAndCheckout() {
   document.querySelector("main .grid")?.after(history);
 
   const refillBox = document.getElementById("ef-refill");
-  const emailInput = document.getElementById("ef-email");
+  const addButton = document.getElementById("ef-add-to-cart");
   const feedback = document.getElementById("ef-feedback");
   const orderList = document.getElementById("ef-order-list");
   const orderCount = document.getElementById("ef-order-count");
@@ -169,6 +165,7 @@ function initScentAndCheckout() {
       <p class="drawer-name">Exit Fresh kit</p>
       <p id="drawer-scent"></p>
       <p id="drawer-refill"></p>
+      <p id="drawer-paid"></p>
     </div>
     <dl class="drawer-lines">
       <div><dt>Order number</dt><dd id="drawer-number"></dd></div>
@@ -189,6 +186,7 @@ function initScentAndCheckout() {
   function openDrawer(order) {
     drawer.querySelector("#drawer-scent").textContent = `Scent: ${order.scent}`;
     drawer.querySelector("#drawer-refill").textContent = `Refill: ${order.refillLine}`;
+    drawer.querySelector("#drawer-paid").textContent = `Paid with: ${order.paidWith}`;
     drawer.querySelector("#drawer-number").textContent = order.orderNumber;
     drawer.querySelector("#drawer-total").textContent = order.total;
     drawer.showModal();
@@ -198,6 +196,169 @@ function initScentAndCheckout() {
     feedback.className = "feedback error";
     feedback.textContent = text;
   }
+
+  // --- Cart (Dec 22, Konrad): one kit per order, saved in this browser until ordered or removed ---
+  const CART_STORAGE_KEY = "exit_fresh_cart_v1";
+
+  // Read the saved cart: { scent, refill } or null when empty.
+  function loadCart() {
+    try {
+      return JSON.parse(localStorage.getItem(CART_STORAGE_KEY)) || null;
+    } catch {
+      return null;
+    }
+  }
+
+  // Save the cart, or remove it when empty.
+  function saveCart(cart) {
+    if (cart) localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
+    else localStorage.removeItem(CART_STORAGE_KEY);
+  }
+
+  // "Cart (n)" button in the header, on both versions.
+  const cartButton = document.createElement("button");
+  cartButton.type = "button";
+  cartButton.id = "ef-cart-button";
+  cartButton.className = "cart-button";
+  cartButton.setAttribute("aria-haspopup", "dialog");
+  document.querySelector(".site-header")?.append(cartButton);
+
+  // The cart drawer: same right-side panel style as the order confirmation.
+  const cartDrawer = document.createElement("dialog");
+  cartDrawer.className = "order-drawer";
+  cartDrawer.id = "ef-cart";
+  cartDrawer.setAttribute("aria-labelledby", "cart-title");
+  cartDrawer.innerHTML = `
+    <div class="drawer-head">
+      <h2 id="cart-title">Your cart</h2>
+      <button class="drawer-close" type="button" data-cart-close aria-label="Close cart">×</button>
+    </div>
+    <div id="ef-cart-body"></div>`;
+  document.body.append(cartDrawer);
+  const cartBody = cartDrawer.querySelector("#ef-cart-body");
+  cartDrawer.querySelector("[data-cart-close]").addEventListener("click", () => cartDrawer.close());
+  cartDrawer.addEventListener("click", (event) => {
+    // A click on the dark backdrop (outside the panel) closes the cart.
+    if (event.target === cartDrawer) cartDrawer.close();
+  });
+
+  // Draw the cart: the kit line, refill line, remove, totals, email, and the two pay buttons.
+  function renderCart() {
+    const cart = loadCart();
+    cartButton.textContent = `Cart (${cart ? 1 : 0})`;
+    cartButton.setAttribute("aria-label", `Cart, ${cart ? 1 : 0} ${cart ? "item" : "items"}`);
+
+    if (!cart) {
+      cartBody.innerHTML = `
+        <p class="cart-empty">Your cart is empty.</p>
+        <button class="text-button drawer-keep" type="button" data-cart-close>Keep shopping</button>`;
+      cartBody.querySelector("[data-cart-close]").addEventListener("click", () => cartDrawer.close());
+      return;
+    }
+
+    const totals = orderTotal({ refill: cart.refill });
+    cartBody.innerHTML = `
+      <ul class="cart-lines">
+        <li>
+          <div class="cart-line"><span class="drawer-name">Exit Fresh kit · ${cart.scent}</span><span>${money(totals.kit)}</span></div>
+          ${cart.refill ? `<div class="cart-line"><span>Scent refill</span><span>+${money(totals.refill)}</span></div>` : ""}
+          <div class="cart-line cart-qty"><span>Quantity: 1</span>
+            <button type="button" id="ef-cart-remove" class="text-button">Remove</button></div>
+        </li>
+      </ul>
+      <dl class="drawer-lines">
+        <div><dt>Subtotal</dt><dd>${money(totals.kit + totals.refill)}</dd></div>
+        <div><dt>Demo shipping</dt><dd>${money(totals.shipping)}</dd></div>
+        <div class="drawer-total"><dt>Total</dt><dd id="ef-cart-total">${money(totals.total)}</dd></div>
+      </dl>
+      <form id="ef-checkout-form" class="checkout cart-form" novalidate>
+        <label for="ef-email" class="field-label">Email (use a fake one)</label>
+        <input type="email" id="ef-email" placeholder="driver@example.test" autocomplete="off" required />
+        <button type="submit" class="order-button" value="Card (demo)">Checkout</button>
+        <button type="submit" class="apple-pay-button" value="Apple Pay (demo)">Apple Pay (demo)</button>
+        <p class="drawer-note">Demo only. Real Apple Pay needs an Apple merchant account. Nothing is charged.</p>
+        <div id="ef-cart-feedback" role="status" aria-live="polite"></div>
+      </form>`;
+
+    // Remove empties the cart and keeps focus inside the drawer.
+    cartBody.querySelector("#ef-cart-remove").addEventListener("click", () => {
+      saveCart(null);
+      renderCart();
+      cartDrawer.querySelector("[data-cart-close]").focus();
+    });
+
+    // Checkout or Apple Pay (demo): both save the same demo order.
+    cartBody.querySelector("#ef-checkout-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      placeOrder(e.submitter?.value || "Card (demo)");
+    });
+  }
+
+  // Save the order exactly like before (same key, same fields, EF-##### number).
+  function placeOrder(paidWith) {
+    const cart = loadCart();
+    const emailInput = document.getElementById("ef-email");
+    const cartFeedback = document.getElementById("ef-cart-feedback");
+    if (!cart) return;
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailInput.value.trim())) {
+      cartFeedback.className = "feedback error";
+      cartFeedback.textContent = "Enter an email like driver@example.test.";
+      emailInput.focus();
+      return;
+    }
+
+    const totals = orderTotal({ refill: cart.refill });
+    const refillLine = cart.refill ? `+${money(totals.refill)}` : "Not added";
+    const total = money(totals.total);
+    const orderNumber = `EF-${Math.floor(10000 + Math.random() * 90000)}`;
+
+    const orders = loadOrders();
+    orders.unshift({ orderNumber, scent: cart.scent, refillLine, total });
+    localStorage.setItem(ORDER_STORAGE_KEY, JSON.stringify(orders));
+    renderOrders();
+
+    // Start fresh after an order (Vincent: the choices stayed checked after ordering).
+    saveCart(null);
+    renderCart();
+    slot.querySelectorAll('input[name="ef-scent"]').forEach((r) => (r.checked = false));
+    refillBox.checked = false;
+    selectedScent = "";
+    hasRefill = false;
+    window.exitFresh.setScent(null);
+    window.exitFresh.setRefill(false);
+
+    feedback.className = "feedback ok";
+    feedback.textContent = `Order ${orderNumber} placed. Total ${total}. It's saved below, even after a reload.`;
+    cartDrawer.close();
+    openDrawer({ orderNumber, scent: cart.scent, refillLine, total, paidWith });
+  }
+
+  // Remember which button opened a drawer so focus goes back there when it closes.
+  let returnFocusTo = null;
+  function openCart(opener) {
+    returnFocusTo = opener;
+    renderCart();
+    cartDrawer.showModal();
+  }
+  drawer.addEventListener("close", () => returnFocusTo?.focus());
+  cartDrawer.addEventListener("close", () => {
+    if (!drawer.open) returnFocusTo?.focus();
+  });
+
+  cartButton.addEventListener("click", () => openCart(cartButton));
+
+  // Add to cart: a scent is required, then the cart slides in from the right.
+  addButton.addEventListener("click", () => {
+    if (!selectedScent) {
+      showError("Pick a scent first (or Unscented).");
+      slot.querySelector("input")?.focus();
+      return;
+    }
+    feedback.className = "feedback";
+    feedback.textContent = "";
+    saveCart({ scent: selectedScent, refill: hasRefill });
+    openCart(addButton);
+  });
 
   slot.addEventListener("change", (e) => {
     if (e.target.name !== "ef-scent") return;
@@ -210,44 +371,6 @@ function initScentAndCheckout() {
     window.exitFresh.setRefill(hasRefill);
   });
 
-  checkout.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const email = emailInput.value.trim();
-
-    if (!selectedScent) {
-      showError("Pick a scent first (or Unscented).");
-      slot.querySelector("input")?.focus();
-      return;
-    }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      showError("Enter an email like driver@example.test.");
-      emailInput.focus();
-      return;
-    }
-
-    const refillLine = document.getElementById("summary-refill").textContent.trim();
-    const total = document.getElementById("summary-total").textContent.trim();
-    const orderNumber = `EF-${Math.floor(10000 + Math.random() * 90000)}`;
-
-    const orders = loadOrders();
-    orders.unshift({ orderNumber, scent: selectedScent, refillLine, total });
-    localStorage.setItem(ORDER_STORAGE_KEY, JSON.stringify(orders));
-    renderOrders();
-
-    // Start fresh after an order (Vincent: the choices stayed checked after ordering).
-    slot.querySelectorAll('input[name="ef-scent"]').forEach((r) => (r.checked = false));
-    refillBox.checked = false;
-    emailInput.value = "";
-    selectedScent = "";
-    hasRefill = false;
-    window.exitFresh.setScent(null);
-    window.exitFresh.setRefill(false);
-
-    feedback.className = "feedback ok";
-    feedback.textContent = `Order ${orderNumber} placed. Total ${total}. It's saved below, even after a reload.`;
-    openDrawer({ orderNumber, scent: orders[0].scent, refillLine, total });
-  });
-
   clearBtn.addEventListener("click", () => {
     localStorage.removeItem(ORDER_STORAGE_KEY);
     feedback.textContent = "";
@@ -255,6 +378,7 @@ function initScentAndCheckout() {
   });
 
   renderOrders();
+  renderCart();
 }
 
 if (document.readyState === "loading") {

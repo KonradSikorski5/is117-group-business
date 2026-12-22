@@ -67,6 +67,8 @@ We made A and B look and work more like a real store. Prices, scents, and checko
 
 Checks (Konrad, Dec 10): `npm test` 4 of 4 pass. On A and B at laptop and phone width: Unscented + refill shows $23.00, the drawer shows the same order number and total, the order is still there after reload, there's no sideways scrolling, and the axe scan finds 0 problems with the drawer closed and open.
 
+Dec 22: Konrad moved checkout into a cart drawer and added a demo Apple Pay button. Same prices, same saved orders.
+
 ## AI help
 
 We used Claude to help write the code and these pages. Konrad chose the layout and checked the results in a real browser.

@@ -660,3 +660,70 @@ h1 {
   background: var(--accent);
   color: var(--ink);
 }
+
+/* Cart (Dec 22): header "Cart (n)" button */
+.cart-button {
+  padding: 0.45rem 0.9rem;
+  border: 2px solid var(--brand);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--brand);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cart-button:hover {
+  background: var(--soft);
+}
+
+/* Cart drawer: one line per item, price on the right */
+.cart-lines {
+  list-style: none;
+  margin: 0;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.cart-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding-block: 0.2rem;
+}
+
+.cart-qty {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.cart-empty {
+  margin: 1.5rem 0 0;
+  color: var(--muted);
+}
+
+.cart-form {
+  margin-top: 0;
+}
+
+/* Demo Apple Pay button: black with white text, no logo */
+.apple-pay-button {
+  padding: 0.9rem 1rem;
+  border: 0;
+  border-radius: 10px;
+  background: #000;
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.apple-pay-button:hover {
+  background: #262626;
+}
+
+.apple-pay-button:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
